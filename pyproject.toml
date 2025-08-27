@@ -9,7 +9,19 @@
     "fastapi",
     "sqlalchemy",
     "uvicorn",
-    "jinja2"
+    "python-dotenv",
+    "streamlit",
+    "requests",
+    "langchain-community",
+    "langchain",
+    "langchain-openai",
+    "langchain-postgres",
+    "psycopg2",
+    "openai",
+    "docx2txt",
+    "pypdf",
+    "langchain_huggingface",
+    "pip install sentence-transformers"
  ]
  [tool.setuptools]
  package-dir = {"" = "src"}
