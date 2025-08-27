@@ -51,3 +51,5 @@ async def query(query_params: QueryIn):
         synthesize=query_params.synthesize
     )
     return result
+
+# to_run: uvicorn src.app.main:app --reload

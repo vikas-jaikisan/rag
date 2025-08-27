@@ -33,11 +33,20 @@ with col2:
 st.markdown("---")
 
 
+
 st.subheader("Query")
-query = st.text_input("Ask a question or search by filename/description keywords")
-k = st.slider("Top-K", min_value=1, max_value=10, value=5)
-synthesize = st.checkbox("Generate LLM answer", value=True)
-if st.button("Search", use_container_width=True) and query:
+query_col1, query_col2 = st.columns([4, 1])
+with query_col1:
+    query = st.text_input("Ask a question or search by filename/description keywords", key="query_input")
+with query_col2:
+    k = st.slider("Top-K", min_value=1, max_value=10, value=5, key="topk_slider")
+
+options_col1, options_col2, options_col3 = st.columns([2, 1, 2])
+with options_col2:
+    synthesize = st.checkbox("Generate LLM answer", value=True, key="synth_checkbox")
+    search_btn = st.button("Search", use_container_width=True, key="search_btn")
+
+if search_btn and query:
     payload = {"query": query, "k": k, "synthesize": synthesize}
     r = requests.post(f"{API_URL}/query", json=payload, timeout=120)
     data = r.json()
@@ -57,3 +66,5 @@ if st.button("Search", use_container_width=True) and query:
             cite += f" — _{meta['description']}_"
         st.markdown(cite)
         st.code(m.get("text", ""))
+
+# to_run: streamlit run src/frontend/streamlit_app.py 
