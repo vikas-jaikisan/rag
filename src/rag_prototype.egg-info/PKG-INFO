@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: rag_prototype
+Version: 0.1.0
+Summary: Rag Project
+Author-email: Vikas <vikas.sahu@jai-kisan.com>
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi
+Requires-Dist: sqlalchemy
+Requires-Dist: uvicorn
+Requires-Dist: jinja2

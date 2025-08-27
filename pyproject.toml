@@ -1,0 +1,20 @@
+[project]
+ name = "rag_prototype"
+ version = "0.1.0"
+ description = "Rag Project"
+ authors = [{ name = "Vikas", email = "vikas.sahu@jai-kisan.com" }]
+ readme = "README.md"
+ requires-python = ">=3.8"
+ dependencies = [
+    "fastapi",
+    "sqlalchemy",
+    "uvicorn",
+    "jinja2"
+ ]
+ [tool.setuptools]
+ package-dir = {"" = "src"}
+ [tool.setuptools.packages.find]
+ where = ["src"]
+ [build-system]
+ requires = ["setuptools>=42"]
+ build-backend = "setuptools.build_meta"
