@@ -4,6 +4,8 @@ from fastapi import FastAPI, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from dotenv import load_dotenv
+from src.app.pipelines.ingest import Ingest_Pipeline
+from src.app.pipelines.retrival import Retrieval_Pipeline
 
 
 load_dotenv()
@@ -27,15 +29,9 @@ class QueryIn(BaseModel):
     synthesize: bool = True
 
 
-def process_ingest(file_bytes: bytes, filename: str, content_type: str, description: str):
-    # Implement your logic here (e.g., save, parse, index, etc.)
-    return {
-        "filename": filename,
-        "description": description,
-        "size": len(file_bytes),
-        "content_type": content_type,
-        "status": "processed"
-    }
+# Initialize pipelines
+ingest_pipeline = Ingest_Pipeline()
+retrieval_pipeline = Retrieval_Pipeline()
 
 
 @app.post("/ingest")
@@ -43,11 +39,15 @@ async def ingest(
     file: UploadFile = File(...),
     description: str = Form("")
 ):
-    file_bytes = await file.read()
-    result = process_ingest(
-        file_bytes=file_bytes,
-        filename=file.filename,
-        content_type=file.content_type,
-        description=description
+    result = await ingest_pipeline.ingest_file(file, description)
+    return result
+
+
+@app.post("/query")
+async def query(query_params: QueryIn):
+    result = retrieval_pipeline.answer_query(
+        query=query_params.query,
+        k=query_params.k,
+        synthesize=query_params.synthesize
     )
     return result

@@ -46,7 +46,7 @@ class Ingest_Pipeline:
         docs = loader.load()
         return docs
 
-    async def ingest_file(self, file: UploadFile, description: str = Form(...)):
+    async def ingest_file(self, file: UploadFile, description: str = Form("")):
         # 1. Load into LangChain Documents
         docs = self.load_document(file)
 
@@ -61,6 +61,10 @@ class Ingest_Pipeline:
         # Chunking
         splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
         chunks = splitter.split_documents(docs)
+        
+        # Add chunk index to metadata
+        for i, chunk in enumerate(chunks):
+            chunk.metadata["chunk_index"] = i
 
         # Storing
         vector_store.add_documents(chunks)

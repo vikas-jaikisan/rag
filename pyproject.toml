@@ -21,7 +21,8 @@
     "docx2txt",
     "pypdf",
     "langchain_huggingface",
-    "pip install sentence-transformers"
+    "pip install sentence-transformers",
+    "langchain_google_genai"
  ]
  [tool.setuptools]
  package-dir = {"" = "src"}
