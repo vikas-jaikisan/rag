@@ -22,7 +22,8 @@
     "pypdf",
     "langchain_huggingface",
     "pip install sentence-transformers",
-    "langchain_google_genai"
+    "langchain_google_genai",
+    "supabase"
  ]
  [tool.setuptools]
  package-dir = {"" = "src"}
