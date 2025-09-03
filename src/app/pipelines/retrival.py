@@ -52,9 +52,9 @@ class Retrieval_Pipeline:
         
         if not result.data:
             return []
-            
         return self._process_results(result.data)
-    
+
+
     def semantic_search(self, query: str, similarity_threshold: float = 0.7, limit: int = 5) -> List[Dict[str, Any]]:
         """Perform semantic search using vector similarity"""
         # Generate embedding for the query
@@ -74,6 +74,7 @@ class Retrieval_Pipeline:
             return []
             
         return self._process_results(result.data)
+
     
     def _process_results(self, results: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """Process and enrich search results with document metadata"""
@@ -103,6 +104,7 @@ class Retrieval_Pipeline:
                 processed_results.append(processed_result)
         
         return processed_results
+    
     
     def answer_query(self, query: str, k: int = 5, synthesize: bool = True, 
                     search_type: str = "hybrid", exact_match_bonus: float = 0.1) -> Dict[str, Any]:
@@ -176,7 +178,7 @@ class Retrieval_Pipeline:
         if not synthesize or not formatted_matches:
             return {"matches": formatted_matches}
         
-        # Generate LLM answer
+        # LLM answer
         try:
             prompt_template = """
             You are a company assistant helping with interpreting credit assessment rules and handbooks.
@@ -217,6 +219,7 @@ class Retrieval_Pipeline:
             # Fallback if answer generation fails
             fallback = f"Error generating answer: {str(e)}. Here are the most relevant sections:"
             return {"matches": formatted_matches, "answer": fallback}
+    
     
     def _filter_by_version_precedence(self, matches: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """

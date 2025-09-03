@@ -8,7 +8,7 @@ from datetime import date
 from typing import Optional, List, Dict, Any
 from fastapi import UploadFile, Form
 from langchain_community.document_loaders import PyPDFLoader, Docx2txtLoader, TextLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain.text_splitter import HierarchicalTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_postgres import PGVector
 from langchain.schema import Document
@@ -29,42 +29,6 @@ class Ingest_Pipeline:
     def __init__(self):
         self.section_pattern = re.compile(r'^(\d+\.[\d\.]*)\s+(.+)$')
     
-    def extract_section_info(self, text):
-        """Extract section number and title from text"""
-        match = self.section_pattern.match(text)
-        if match:
-            section_number = match.group(1)
-            section_title = match.group(2)
-            return section_number, section_title
-        return None, None
-    
-    def extract_document_structure(self, doc):
-        """Extract structured information from document (sections, subsections)"""
-        current_section = None
-        current_subsection = None
-        
-        for i, page in enumerate(doc.pages):
-            text = page.extract_text()
-            lines = text.split('\n')
-            
-            for line in lines:
-                section_number, section_title = self.extract_section_info(line)
-                if section_number:
-                    if len(section_number.split('.')) == 1:
-                        current_section = f"{section_number} {section_title}"
-                        current_subsection = None
-                    elif len(section_number.split('.')) == 2:
-                        current_subsection = f"{section_number} {section_title}"
-            
-            # Add metadata to page
-            page.metadata.update({
-                'page_number': i+1,
-                'section': current_section,
-                'subsection': current_subsection
-            })
-        
-        return doc
-    
     def parse_version(self, filename: str, description: str) -> str:
         """Extract version information from filename or description"""
         # Try to find version pattern like "v1.0", "version 2.1", etc.
@@ -75,14 +39,13 @@ class Ingest_Pipeline:
         if match:
             return match.group(1) or match.group(2)
             
-        # Try description
         match = re.search(version_pattern, description, re.IGNORECASE)
         if match:
             return match.group(1) or match.group(2)
-            
-        # Default to current date if no version found
+
         return f"v_{datetime.now().strftime('%Y%m%d')}"
 
+    # ! TODO - Need to be improved 
     def find_superseded_document(self, filename: str, version: str) -> Optional[str]:
         """Find previous version of the document that will be superseded"""
         # Extract base name without version
@@ -138,10 +101,10 @@ class Ingest_Pipeline:
         if not force_new_version:
             superseded_id = self.find_superseded_document(file.filename, version)
             
-        # 1. Load document
+        # Load document
         docs = self.load_document(file)
         
-        # 2. Add basic metadata
+        # Add basic metadata
         for d in docs:
             d.metadata.update({
                 "filename": file.filename,
@@ -149,17 +112,9 @@ class Ingest_Pipeline:
                 "version": version,
                 "upload_date": datetime.now().isoformat()
             })
+    
         
-        # 3. Extract document structure (sections, subsections)
-        #! TODO - Section and subsection extraction is not implemented
-        for i, d in enumerate(docs):
-            d.metadata.update({
-                "page_number": i+1,
-                "section": f"Section from page {i+1}",
-                "subsection": None
-            })
-        
-        # 4. Create document record
+        # Create document record
         document_id = str(uuid.uuid4())
         document_data = {
             "id": document_id,
@@ -171,18 +126,32 @@ class Ingest_Pipeline:
             "supersedes_id": superseded_id
         }
         
-        # 5. If this is a new version, mark the old one as non-current
+        # If this is a new version, mark the old one as non-current
         if superseded_id:
             supabase_client.table("documents").update({"is_current": False}).eq("id", superseded_id).execute()
         
-        # 6. Insert document record
+        # Insert document record
         supabase_client.table("documents").insert(document_data).execute()
         
-        # 7. Chunk documents
-        splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
+        # Chunk documents
+        splitter = HierarchicalTextSplitter.from_tiktoken_encoder(
+            separators=["\n# ", "\n## ", "\n### ", "\n\n", " "],
+            chunk_size=1000,
+            chunk_overlap=100,
+        )
         chunks = splitter.split_documents(docs)
-        
-        # 8. Prepare chunks for insertion
+
+        for chunk in chunks:
+            hierarchy = chunk.metadata.get("hierarchy", [])
+            section = hierarchy[0] if len(hierarchy) > 0 else None
+            subsection = hierarchy[1] if len(hierarchy) > 1 else None
+
+            chunk.metadata.update({
+                "section": section,
+                "subsection": subsection,
+            })
+
+        # Prepare chunks for insertion
         chunk_records = []
         for i, chunk in enumerate(chunks):
             embedding = embeddings.embed_query(chunk.page_content)
@@ -198,7 +167,7 @@ class Ingest_Pipeline:
             }
             chunk_records.append(chunk_record)
         
-        # 9. Insert chunks
+        # Insert chunks
         for chunk in chunk_records:
             supabase_client.table("document_chunks").insert(chunk).execute()
         
