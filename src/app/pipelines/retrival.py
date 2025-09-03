@@ -6,6 +6,8 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from src.app.utility.llm import llm
 from langchain.prompts import PromptTemplate
 from dotenv import load_dotenv
+from app.utility.exceptions import CustomException
+from app.utility.logger import logging
 
 load_dotenv()
 

@@ -71,12 +71,14 @@ elif page == "Query System":
     with query_col2:
         k = st.slider("Results to show", min_value=1, max_value=20, value=5, key="topk_slider")
     
-    options_col1, options_col2, options_col3 = st.columns([1, 1, 1])
+    options_col1, options_col2, options_col3, options_col4 = st.columns([1, 1, 1, 1])
     with options_col1:
         synthesize = st.checkbox("Generate LLM answer", value=True, key="synth_checkbox")
     with options_col2:
         search_type = st.selectbox("Search Method", ["hybrid", "semantic", "exact"], key="search_type")
     with options_col3:
+        exact_match_bonus = st.slider("Exact Match Bonus", min_value=0.0, max_value=1.0, value=0.1, step=0.01, key="exact_match_bonus")
+    with options_col4:
         search_btn = st.button("Search", use_container_width=True, key="search_btn")
     
     if search_btn and query:
@@ -84,7 +86,8 @@ elif page == "Query System":
             "query": query, 
             "k": k, 
             "synthesize": synthesize,
-            "search_type": search_type
+            "search_type": search_type,
+            "exact_match_bonus": exact_match_bonus
         }
         
         with st.spinner("Searching..."):

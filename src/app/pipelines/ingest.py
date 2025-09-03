@@ -8,11 +8,11 @@ from datetime import date
 from typing import Optional, List, Dict, Any
 from fastapi import UploadFile, Form
 from langchain_community.document_loaders import PyPDFLoader, Docx2txtLoader, TextLoader
-from langchain.text_splitter import HierarchicalTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_postgres import PGVector
-from langchain.schema import Document
 from datetime import datetime
+from app.utility.exceptions import CustomException
+from app.utility.logger import logging
 
 load_dotenv()
 
@@ -57,6 +57,26 @@ class Ingest_Pipeline:
         if len(result.data) > 0:
             return result.data[0]['id']
         return None
+    
+    def extract_section_subsection(self, text: str):
+        """
+        Extracts the most recent section and subsection headings from the chunk text.
+        Returns (section, subsection)
+        """
+        headings = self.section_pattern.findall(text)
+        section = None
+        subsection = None
+        for heading in headings:
+            number = heading[0]
+            title = heading[3]
+            if '.' in number:
+                subsection = f"{number} {title}"
+            else:
+                section = f"{number} {title}"
+                subsection = None  # Reset subsection when a new section is found
+        return section, subsection
+    
+    
 
     def load_document(self, uploaded_file: UploadFile):
         """Load document and extract content with metadata"""
@@ -134,22 +154,19 @@ class Ingest_Pipeline:
         supabase_client.table("documents").insert(document_data).execute()
         
         # Chunk documents
-        splitter = HierarchicalTextSplitter.from_tiktoken_encoder(
-            separators=["\n# ", "\n## ", "\n### ", "\n\n", " "],
+        splitter = RecursiveCharacterTextSplitter(
             chunk_size=1000,
             chunk_overlap=100,
         )
         chunks = splitter.split_documents(docs)
 
         for chunk in chunks:
-            hierarchy = chunk.metadata.get("hierarchy", [])
-            section = hierarchy[0] if len(hierarchy) > 0 else None
-            subsection = hierarchy[1] if len(hierarchy) > 1 else None
-
+            section, subsection = self.extract_section_subsection(chunk.page_content)
             chunk.metadata.update({
                 "section": section,
                 "subsection": subsection,
-            })
+        })
+
 
         # Prepare chunks for insertion
         chunk_records = []
