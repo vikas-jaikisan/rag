@@ -1,4 +1,5 @@
 import os
+import sys
 import tempfile
 import uuid
 import re
@@ -11,8 +12,8 @@ from langchain_community.document_loaders import PyPDFLoader, Docx2txtLoader, Te
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from datetime import datetime
-from app.utility.exceptions import CustomException
-from app.utility.logger import logging
+from src.app.utility.exceptions import CustomException
+from src.app.utility.logger import logging
 
 load_dotenv()
 
@@ -27,83 +28,76 @@ embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-
 
 class Ingest_Pipeline:
     def __init__(self):
-        self.section_pattern = re.compile(r'^(\d+\.[\d\.]*)\s+(.+)$')
-    
+        # Multi-pattern for headings (numbered, SECTION, Article, lettered)
+        self.heading_patterns = [
+            re.compile(r'^(\d+\.[\d\.]*)\s+(.+)$', re.MULTILINE),  # 1.2 Title
+            re.compile(r'^(?:SECTION|Article)\s+([IVX0-9]+)[.\-:\s]+(.+)$', re.MULTILINE),  # SECTION I: Title
+            re.compile(r'^([A-Z]\.)\s+(.+)$', re.MULTILINE),  # A. Title
+        ]
+
     def parse_version(self, filename: str, description: str) -> str:
-        """Extract version information from filename or description"""
-        # Try to find version pattern like "v1.0", "version 2.1", etc.
+        logging.info(f"Parsing version from filename: {filename} and description: {description}")
         version_pattern = r'v(\d+\.\d+)|version\s+(\d+\.\d+)'
-        
-        # Try filename first
         match = re.search(version_pattern, filename, re.IGNORECASE)
         if match:
             return match.group(1) or match.group(2)
-            
         match = re.search(version_pattern, description, re.IGNORECASE)
         if match:
             return match.group(1) or match.group(2)
-
         return f"v_{datetime.now().strftime('%Y%m%d')}"
 
-    # ! TODO - Need to be improved 
     def find_superseded_document(self, filename: str, version: str) -> Optional[str]:
-        """Find previous version of the document that will be superseded"""
-        # Extract base name without version
+        logging.info(f"Finding superseded document for filename: {filename}, version: {version}")
         base_name = re.sub(r'_v\d+\.\d+|_version_\d+\.\d+', '', filename)
-        
-        # Query for the current version of a document with the same base name
         result = supabase_client.table('documents').select('id').eq('is_current', True).ilike('filename', f'%{base_name}%').execute()
-        
         if len(result.data) > 0:
             return result.data[0]['id']
         return None
     
     def extract_section_subsection(self, text: str):
-        """
-        Extracts the most recent section and subsection headings from the chunk text.
-        Returns (section, subsection)
-        """
-        headings = self.section_pattern.findall(text)
         section = None
         subsection = None
-        for heading in headings:
-            number = heading[0]
-            title = heading[3]
-            if '.' in number:
-                subsection = f"{number} {title}"
-            else:
-                section = f"{number} {title}"
-                subsection = None  # Reset subsection when a new section is found
+        for pattern in self.heading_patterns:
+            headings = pattern.findall(text)
+            for heading in headings:
+                if len(heading) == 2:
+                    number, title = heading
+                    if '.' in number or number.isdigit():
+                        subsection = f"{number} {title}"
+                    else:
+                        section = f"{number} {title}"
+                        subsection = None
         return section, subsection
     
-    
-
     def load_document(self, uploaded_file: UploadFile):
-        """Load document and extract content with metadata"""
         suffix = os.path.splitext(uploaded_file.filename)[-1].lower()
-
-        # Save to temporary file
-        with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
-            tmp.write(uploaded_file.file.read())
-            tmp_path = tmp.name
-
-        if suffix == ".pdf":
-            loader = PyPDFLoader(tmp_path)
-        elif suffix == ".docx":
-            loader = Docx2txtLoader(tmp_path)
-        elif suffix == ".txt":
-            loader = TextLoader(tmp_path, encoding="utf-8")
-        else:
-            os.unlink(tmp_path)
-            raise ValueError(f"Unsupported file type: {suffix}")
-
+        logging.info(f"Loading document: {uploaded_file.filename} with suffix: {suffix}")
         try:
+            with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+                tmp.write(uploaded_file.file.read())
+                tmp_path = tmp.name
+            if suffix == ".pdf":
+                loader = PyPDFLoader(tmp_path)
+            elif suffix == ".docx":
+                loader = Docx2txtLoader(tmp_path)
+            elif suffix == ".txt":
+                loader = TextLoader(tmp_path, encoding="utf-8")
+            else:
+                os.unlink(tmp_path)
+                raise ValueError(f"Unsupported file type: {suffix}")
             docs = loader.load()
             os.unlink(tmp_path)
+            logging.info(f"Document loaded successfully: {uploaded_file.filename}")
+            # Add page numbers
+            for i, doc in enumerate(docs):
+                doc.metadata["page_number"] = i + 1
+            # Log sample content
+            if docs:
+                logging.info(f"Sample document content: {docs[0].page_content[:200]}")
             return docs
         except Exception as e:
-            os.unlink(tmp_path)
-            raise e
+            logging.error(f"Error loading document: {uploaded_file.filename} - {str(e)}")
+            raise CustomException(f"Error loading document: {uploaded_file.filename}", error_detail=sys)
 
     async def ingest_file(
         self, 
@@ -112,86 +106,76 @@ class Ingest_Pipeline:
         version: Optional[str] = None,
         force_new_version: bool = False
     ):
-
-        if not version:
-            version = self.parse_version(file.filename, description)
-            
-        # Find superseded document 
-        superseded_id = None
-        if not force_new_version:
-            superseded_id = self.find_superseded_document(file.filename, version)
-            
-        # Load document
-        docs = self.load_document(file)
-        
-        # Add basic metadata
-        for d in docs:
-            d.metadata.update({
+        logging.info(f"Starting ingestion for file: {file.filename}")
+        try:
+            if not version:
+                version = self.parse_version(file.filename, description)
+            superseded_id = None
+            if not force_new_version:
+                superseded_id = self.find_superseded_document(file.filename, version)
+            docs = self.load_document(file)
+            for d in docs:
+                d.metadata.update({
+                    "filename": file.filename,
+                    "description": description,
+                    "version": version,
+                    "upload_date": datetime.now().isoformat()
+                })
+            document_id = str(uuid.uuid4())
+            document_data = {
+                "id": document_id,
                 "filename": file.filename,
                 "description": description,
                 "version": version,
-                "upload_date": datetime.now().isoformat()
-            })
-    
-        
-        # Create document record
-        document_id = str(uuid.uuid4())
-        document_data = {
-            "id": document_id,
-            "filename": file.filename,
-            "description": description,
-            "version": version,
-            "version_date": datetime.now().isoformat(),
-            "is_current": True,
-            "supersedes_id": superseded_id
-        }
-        
-        # If this is a new version, mark the old one as non-current
-        if superseded_id:
-            supabase_client.table("documents").update({"is_current": False}).eq("id", superseded_id).execute()
-        
-        # Insert document record
-        supabase_client.table("documents").insert(document_data).execute()
-        
-        # Chunk documents
-        splitter = RecursiveCharacterTextSplitter(
-            chunk_size=1000,
-            chunk_overlap=100,
-        )
-        chunks = splitter.split_documents(docs)
-
-        for chunk in chunks:
-            section, subsection = self.extract_section_subsection(chunk.page_content)
-            chunk.metadata.update({
-                "section": section,
-                "subsection": subsection,
-        })
-
-
-        # Prepare chunks for insertion
-        chunk_records = []
-        for i, chunk in enumerate(chunks):
-            embedding = embeddings.embed_query(chunk.page_content)
-            chunk_record = {
-                "id": str(uuid.uuid4()),
-                "document_id": document_id,
-                "chunk_index": i,
-                "page_number": chunk.metadata.get("page_number"),
-                "section": chunk.metadata.get("section"),
-                "subsection": chunk.metadata.get("subsection"),
-                "content": chunk.page_content,
-                "embedding": embedding
+                "version_date": datetime.now().isoformat(),
+                "is_current": True,
+                "supersedes_id": superseded_id
             }
-            chunk_records.append(chunk_record)
-        
-        # Insert chunks
-        for chunk in chunk_records:
-            supabase_client.table("document_chunks").insert(chunk).execute()
-        
-        return {
-            "status": "success", 
-            "document_id": document_id,
-            "version": version,
-            "chunks_added": len(chunks),
-            "superseded_document": superseded_id
-        }
+            if superseded_id:
+                logging.info(f"Marking superseded document as not current: {superseded_id}")
+                supabase_client.table("documents").update({"is_current": False}).eq("id", superseded_id).execute()
+            supabase_client.table("documents").insert(document_data).execute()
+            splitter = RecursiveCharacterTextSplitter(
+                separators=["\n\n", "\n", ". ", " ", ""],
+                chunk_size=1000,
+                chunk_overlap=150,
+            )
+            chunks = splitter.split_documents(docs)
+            logging.info(f"Document split into {len(chunks)} chunks.")
+            for i, chunk in enumerate(chunks):
+                section, subsection = self.extract_section_subsection(chunk.page_content)
+                chunk.metadata.update({
+                    "section": section,
+                    "subsection": subsection,
+                })
+                if i < 3:
+                    logging.info(f"Chunk {i} sample: {chunk.page_content[:100]}...")
+            chunk_records = []
+            for i, chunk in enumerate(chunks):
+                embedding = embeddings.embed_query(chunk.page_content)
+                logging.info(f"Embedding dimensions: {len(embedding)} for chunk {i}")
+                chunk_record = {
+                    "id": str(uuid.uuid4()),
+                    "document_id": document_id,
+                    "chunk_index": i,
+                    "page_number": chunk.metadata.get("page_number"),
+                    "section": chunk.metadata.get("section"),
+                    "subsection": chunk.metadata.get("subsection"),
+                    "content": chunk.page_content,
+                    "embedding": embedding
+                }
+                chunk_records.append(chunk_record)
+            logging.info(f"Prepared {len(chunk_records)} chunk records for insertion.")
+            for chunk in chunk_records:
+                supabase_client.table("document_chunks").insert(chunk).execute()
+            logging.info(f"Inserted all chunks for document: {file.filename}")
+            return {
+                "status": "success", 
+                "document_id": document_id,
+                "version": version,
+                "chunks_added": len(chunks),
+                "superseded_document": superseded_id
+            }
+        except Exception as e:
+            logging.error(f"Error during ingestion for file: {file.filename} - {str(e)}")
+            raise CustomException(f"Error during ingestion for file: {file.filename}", error_detail=sys)
