@@ -1,168 +1,57 @@
+import re
 import os
+import tempfile
 from typing import List, Dict, Any, Optional
-from pydantic import BaseModel
-import supabase
+import uuid
+from fastapi import UploadFile
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
+from src.app.utility.logger import logging
+from src.app.utility.exceptions import CustomException
+import supabase
 from src.app.utility.llm import llm
 from langchain.prompts import PromptTemplate
-from dotenv import load_dotenv
-from src.app.utility.exceptions import CustomException
-from src.app.utility.logger import logging
-import sys
 
-load_dotenv()
-
-# Initialize Supabase client
-supabase_url = os.getenv("SUPABASE_URL")
-supabase_key = os.getenv("SUPABASE_KEY")
-supabase_client = supabase.create_client(supabase_url, supabase_key)
-
-# Initialize embeddings model
-embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
-
-class Retrieval_Pipeline:
+class RetrievalSystem:
     def __init__(self):
-        pass
+        self.embeddings = HuggingFaceEmbeddings(
+            model_name="BAAI/bge-small-en-v1.5",
+            encode_kwargs={"normalize_embeddings": True}
+        )
+        self.supabase_client = supabase.create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
     
-    def format_citation(self, match: Dict[str, Any]) -> str:
-        """Format citation details from a match"""
-        citation = f"Document: {match.get('filename', 'Unknown')}"
-        
-        if match.get('version'):
-            citation += f", Version: {match['version']}"
-        
-        if match.get('page_number'):
-            citation += f", Page: {match['page_number']}"
-            
-        if match.get('section'):
-            citation += f", Section: {match['section']}"
-            
-        if match.get('subsection'):
-            citation += f", Subsection: {match['subsection']}"
-            
-        return citation
-    
-    def exact_search(self, query: str, limit: int = 5) -> List[Dict[str, Any]]:
-        logging.info(f"Running exact search for query: '{query}' with limit: {limit}")
+    def search(self, query: str, limit: int = 5, min_similarity: float = 0.25, synthesize: bool = True):
+        """Unified search using hybrid approach with optional LLM synthesis"""
         try:
-            result = supabase_client.rpc(
-                'search_document_chunks',
-                {
-                    'query_text': query,
-                    'match_count': limit
-                }
-            ).execute()
-            if not result.data:
-                logging.info("No exact matches found.")
-                return []
-            logging.info(f"Found {len(result.data)} exact matches.")
-            return self._process_results(result.data)
-        except Exception as e:
-            logging.error(f"Error during exact search: {str(e)}")
-            raise CustomException(f"Error during exact search", error_detail=sys)
-
-    def semantic_search(self, query: str, similarity_threshold: float = 0.3, limit: int = 5) -> List[Dict[str, Any]]:
-        logging.info(f"Running semantic search for query: '{query}' with threshold: {similarity_threshold} and limit: {limit}")
-        try:
-            query_embedding = embeddings.embed_query(query)
-            result = supabase_client.rpc(
-                'match_documents',
-                {
-                    'query_embedding': query_embedding,
-                    'match_threshold': similarity_threshold,
-                    'match_count': limit
-                }
-            ).execute()
-            if not result.data:
-                logging.info("No semantic matches found.")
-                return []
-            logging.info(f"Found {len(result.data)} semantic matches.")
-            return self._process_results(result.data)
-        except Exception as e:
-            logging.error(f"Error during semantic search: {str(e)}")
-            raise CustomException(f"Error during semantic search", error_detail=sys)
-
-    def _process_results(self, results: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        """Process and enrich search results with document metadata"""
-        processed_results = []
-        
-        for result in results:
-            # Get document metadata
-            doc_result = supabase_client.table('documents').select('*').eq('id', result['document_id']).execute()
+            logging.info(f"Processing search: '{query}'")
             
-            if doc_result.data:
-                doc_metadata = doc_result.data[0]
-                
-                processed_result = {
-                    'chunk_id': result['id'],
-                    'document_id': result['document_id'],
-                    'text': result['content'],
-                    'page_number': result['page_number'],
-                    'section': result['section'],
-                    'subsection': result['subsection'],
-                    'filename': doc_metadata['filename'],
-                    'description': doc_metadata['description'],
-                    'version': doc_metadata['version'],
-                    'is_current': doc_metadata['is_current'],
-                    'similarity': result.get('similarity', 1.0)
-                }
-                
-                processed_results.append(processed_result)
-        
-        return processed_results
-    
-    
-    def answer_query(self, query: str, k: int = 5, synthesize: bool = True, 
-                    search_type: str = "hybrid", exact_match_bonus: float = 0.1) -> Dict[str, Any]:
-        logging.info(f"Answering query: '{query}' with k={k}, synthesize={synthesize}, search_type={search_type}, exact_match_bonus={exact_match_bonus}")
-        try:
-            matches = []
-            if search_type == "exact" or search_type == "hybrid":
-                exact_matches = self.exact_search(query, limit=k)
-                if search_type == "exact":
-                    matches = exact_matches
-            if search_type == "semantic" or search_type == "hybrid":
-                semantic_matches = self.semantic_search(query, limit=k)
-                if search_type == "semantic":
-                    matches = semantic_matches
-            if search_type == "hybrid":
-                combined_matches = {}
-                for match in semantic_matches:
-                    match_id = match['chunk_id']
-                    combined_matches[match_id] = match
-                for match in exact_matches:
-                    match_id = match['chunk_id']
-                    if match_id in combined_matches:
-                        combined_matches[match_id]['similarity'] = min(1.0, combined_matches[match_id]['similarity'] + exact_match_bonus)
-                    else:
-                        combined_matches[match_id] = match
-                        combined_matches[match_id]['similarity'] = 0.8
-                matches = list(combined_matches.values())
-                matches.sort(key=lambda x: x['similarity'], reverse=True)
-                matches = matches[:k]
-            filtered_matches = self._filter_by_version_precedence(matches)
-            formatted_matches = []
-            for match in filtered_matches:
-                citation = self.format_citation(match)
-                formatted_match = {
-                    'text': match['text'],
-                    'metadata': {
-                        'filename': match.get('filename', 'Unknown'),
-                        'page_number': match.get('page_number'),
-                        'section': match.get('section'),
-                        'subsection': match.get('subsection'),
-                        'version': match.get('version'),
-                        'citation': citation
-                    }
-                }
-                formatted_matches.append(formatted_match)
-            if not synthesize or not formatted_matches:
-                logging.info(f"Returning {len(formatted_matches)} matches without synthesis.")
-                return {"matches": formatted_matches}
+            # 1. Get exact search results
+            exact_matches = self._exact_search(query, limit)
+            logging.info(f"Found {len(exact_matches)} exact matches")
+            
+            # 2. Get semantic search results
+            semantic_matches = self._semantic_search(query, min_similarity, limit)
+            logging.info(f"Found {len(semantic_matches)} semantic matches")
+            
+            # 3. Combine and rank results
+            results = self._combine_search_results(exact_matches, semantic_matches)
+            logging.info(f"Combined into {len(results)} results")
+            
+            # 4. Filter by version precedence
+            results = self._filter_by_version_precedence(results)
+            logging.info(f"Final results after version filtering: {len(results)}")
+            
+            # 5. Format for presentation
+            formatted_results = self._format_results(results)
+            
+            if not synthesize or not formatted_results:
+                return {"matches": formatted_results}
+            
+            # LLM synthesis
             try:
                 prompt_template = """
-                You are a company assistant helping with interpreting credit assessment rules and handbooks.
-                Answer the question based ONLY on the following context from company handbooks. Include citations when referring to specific rules.
+                You are a company assistant helping with interpreting company handbooks, rules, and documents.
+                Answer the question based ONLY on the following context. Include citations when referring to specific rules.
                 Context:
                 {context}
                 Question: {input}
@@ -170,7 +59,7 @@ class Retrieval_Pipeline:
                 """
                 prompt = PromptTemplate(template=prompt_template, input_variables=["context", "input"])
                 context_parts = []
-                for i, m in enumerate(formatted_matches):
+                for i, m in enumerate(formatted_results):
                     citation = m['metadata']['citation']
                     context_parts.append(f"[{i+1}] {m['text']} (Source: {citation})")
                 context = "\n\n".join(context_parts)
@@ -181,49 +70,196 @@ class Retrieval_Pipeline:
                 answer = llm.invoke(prompt.format(**chain_input))
                 logging.info("LLM answer generated successfully.")
                 return {
-                    "matches": formatted_matches,
+                    "matches": formatted_results,
                     "answer": answer.content if hasattr(answer, 'content') else str(answer)
                 }
             except Exception as e:
                 logging.error(f"Error during LLM answer generation: {str(e)}")
                 fallback = f"Error generating answer: {str(e)}. Here are the most relevant sections:"
-                return {"matches": formatted_matches, "answer": fallback}
+                return {"matches": formatted_results, "answer": fallback}
         except Exception as e:
-            logging.error(f"Error during answer_query: {str(e)}")
-            raise CustomException(f"Error during answer_query", error_detail=sys)
+            logging.error(f"Search error: {str(e)}")
+            return {"matches": []}
     
+
+    def _exact_search(self, query: str, limit: int):
+        """Perform exact text search with Postgres text search"""
+        try:
+            result = self.supabase_client.rpc(
+                'search_document_chunks_improved',
+                {
+                    'query_text': query,
+                    'match_count': limit * 2  # Get more for ranking
+                }
+            ).execute()
+            
+            if result.data:
+               
+                if len(result.data) > 0:
+                    sample = result.data[0]
+                    logging.info(f"Sample exact match: {sample['content'][:50]}...")
+                
+                # Enriching with document metadata
+                return self._enrich_results_with_metadata(result.data)
+            return []
+        except Exception as e:
+            logging.error(f"Exact search error: {str(e)}")
+            return []
     
-    def _filter_by_version_precedence(self, matches: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        """
-        Filter matches to respect version precedence
-        - Newer versions of the same section supersede older versions
-        """
+    def _semantic_search(self, query: str, min_similarity: float, limit: int):
+        """Perform semantic search with vector embeddings"""
+        try:
+            # query embedding
+            query_embedding = self.embeddings.embed_query(query)
+            
+            # Searching using vector similarity
+            result = self.supabase_client.rpc(
+                'match_documents',
+                {
+                    'query_embedding': query_embedding,
+                    'match_threshold': min_similarity,
+                    'match_count': limit * 2  # Get more for ranking
+                }
+            ).execute()
+            
+            if result.data:
+                if len(result.data) > 0:
+                    sample = result.data[0]
+                    logging.info(f"Sample semantic match (sim={sample.get('similarity', 0):.3f}): {sample['content'][:50]}...")
+                
+                # Enrich with document metadata
+                return self._enrich_results_with_metadata(result.data)
+            return []
+        except Exception as e:
+            logging.error(f"Semantic search error: {str(e)}")
+            return []
+    
+
+    def _enrich_results_with_metadata(self, results):
+        """Enrich search results with document metadata"""
+        enriched_results = []
+        
+        for result in results:
+            # Getting metadata
+            doc_id = result['document_id']
+            doc_result = self.supabase_client.table('documents').select('*').eq('id', doc_id).execute()
+            
+            if doc_result.data:
+                doc_metadata = doc_result.data[0]
+                
+                # this will be the final document 
+                enriched_result = {
+                    'chunk_id': result['id'],
+                    'document_id': doc_id,
+                    'content': result['content'],
+                    'page_number': result['page_number'],
+                    'section': result['section'],
+                    'subsection': result['subsection'],
+                    'filename': doc_metadata['filename'],
+                    'version': doc_metadata['version'],
+                    'is_current': doc_metadata['is_current'],
+                    'similarity': result.get('similarity', 0.0)
+                }
+                
+                enriched_results.append(enriched_result)
+        return enriched_results
+    
+
+    
+    def _combine_search_results(self, exact_matches, semantic_matches):
+        """Combine and rank search results from different methods"""
+        # To store unique results by chunk_id
+        combined = {}
+        
+        # Process exact matches (boost their score)
+        for match in exact_matches:
+            chunk_id = match['chunk_id']
+            match['score'] = 0.75  # Base score for exact matches
+            combined[chunk_id] = match
+        
+        # Process semantic matches (use similarity as score)
+        for match in semantic_matches:
+            chunk_id = match['chunk_id']
+            if chunk_id in combined:
+                # Boost score for items found by both methods
+                combined[chunk_id]['score'] = max(combined[chunk_id]['score'], match['similarity']) + 0.1
+                combined[chunk_id]['similarity'] = match['similarity']
+            else:
+                match['score'] = match['similarity']
+                combined[chunk_id] = match
+        
+        # Convert back to list and sort by score
+        results = list(combined.values())
+        results.sort(key=lambda x: x['score'], reverse=True)
+        
+        return results
+    
+
+    
+    def _filter_by_version_precedence(self, results):
+        """Filter results to respect version precedence"""
         # Group by section to identify duplicates
         sections = {}
         
-        for match in matches:
-            section_key = (match.get('section'), match.get('subsection'))
+        for result in results:
+            # Create a key based on section+subsection content
+            section_key = (result.get('section', ''), result.get('subsection', ''))
+            content_sample = result['content'][:100]  # Use content sample as tie-breaker
+            key = (section_key, content_sample)
             
-            if section_key not in sections:
-                sections[section_key] = []
+            if key not in sections:
+                sections[key] = []
                 
-            sections[section_key].append(match)
+            sections[key].append(result)
         
         # For each section, keep only the newest version
-        filtered_matches = []
+        filtered_results = []
         
         for section_matches in sections.values():
             if len(section_matches) == 1:
-                filtered_matches.append(section_matches[0])
+                filtered_results.append(section_matches[0])
             else:
-                # Sort by version and is_current flag
+                # Sort by is_current and version
                 section_matches.sort(
                     key=lambda x: (x.get('is_current', False), x.get('version', '')), 
                     reverse=True
                 )
-                filtered_matches.append(section_matches[0])
+                filtered_results.append(section_matches[0])
         
-        # Re-sort by similarity
-        filtered_matches.sort(key=lambda x: x.get('similarity', 0), reverse=True)
+        # Re-sort by score
+        filtered_results.sort(key=lambda x: x.get('score', 0), reverse=True)
         
-        return filtered_matches
+        return filtered_results
+    
+    def _format_results(self, results):
+        """Format results for presentation"""
+        formatted_results = []
+        
+        for result in results:
+            # Create citation
+            citation = f"{result.get('filename', 'Unknown document')}"
+            if result.get('version'):
+                citation += f", v{result.get('version')}"
+            if result.get('page_number'):
+                citation += f", p.{result.get('page_number')}"
+            if result.get('section'):
+                citation += f", {result.get('section')}"
+            if result.get('subsection'):
+                citation += f", {result.get('subsection')}"
+            
+            formatted_result = {
+                'text': result['content'],
+                'metadata': {
+                    'filename': result.get('filename', 'Unknown'),
+                    'page_number': result.get('page_number'),
+                    'section': result.get('section'),
+                    'subsection': result.get('subsection'),
+                    'version': result.get('version'),
+                    'citation': citation,
+                    'relevance': round(result.get('score', 0) * 100)  # As percentage
+                }
+            }
+            
+            formatted_results.append(formatted_result)
+        
+        return formatted_results

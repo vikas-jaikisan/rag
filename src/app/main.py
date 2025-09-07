@@ -4,8 +4,8 @@ from fastapi import FastAPI, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from dotenv import load_dotenv
-from src.app.pipelines.ingest import Ingest_Pipeline
-from src.app.pipelines.retrival import Retrieval_Pipeline
+from src.app.pipelines.ingest import DocumentProcessor
+from src.app.pipelines.retrival import RetrievalSystem
 
 
 load_dotenv()
@@ -21,39 +21,39 @@ allow_credentials=True,
 allow_methods=["*"],
 allow_headers=["*"],
 )
+from fastapi import FastAPI, UploadFile, File, Form, Depends
+from pydantic import BaseModel
+from typing import Optional
 
+app = FastAPI(title="Enterprise Document RAG System")
 
-class QueryIn(BaseModel):
+# Initialize services
+document_processor = DocumentProcessor()
+retrieval_system = RetrievalSystem()
+
+class QueryRequest(BaseModel):
     query: str
-    k: int = 5
-    synthesize: bool = True
-    search_type: str = "hybrid"
-    exact_match_bonus: float = 0.1
+    limit: int = 5
+    min_similarity: float = 0.15
 
-
-# Initialize pipelines
-ingest_pipeline = Ingest_Pipeline()
-retrieval_pipeline = Retrieval_Pipeline()
-
-
-@app.post("/ingest")
-async def ingest(
+@app.post("/documents/upload")
+async def upload_document(
     file: UploadFile = File(...),
-    description: str = Form("")
+    description: str = Form(""),
+    version: Optional[str] = Form(None),
+    force_new_version: bool = Form(False)
 ):
-    result = await ingest_pipeline.ingest_file(file, description)
+    """Upload and process a document"""
+    result = await document_processor.process_document(file, description, version)
     return result
 
-
-@app.post("/query")
-async def query(query_params: QueryIn):
-    result = retrieval_pipeline.answer_query(
-        query=query_params.query,
-        k=query_params.k,
-        synthesize=query_params.synthesize,
-        search_type=query_params.search_type,
-        exact_match_bonus=query_params.exact_match_bonus
+@app.post("/documents/search")
+async def search_documents(request: QueryRequest):
+    """Search documents with hybrid approach"""
+    results = retrieval_system.search(
+        query=request.query,
+        limit=request.limit,
+        min_similarity=request.min_similarity,
+        synthesize=True
     )
-    return result
-
-# to_run: uvicorn src.app.main:app --reload
+    return {"matches": results}
