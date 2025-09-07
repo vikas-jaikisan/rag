@@ -50,12 +50,16 @@ class RetrievalSystem:
             # LLM synthesis
             try:
                 prompt_template = """
-                You are a company assistant helping with interpreting company handbooks, rules, and documents.
-                Answer the question based ONLY on the following context. Include citations when referring to specific rules.
+                You are a company assistant specializing in interpreting company handbooks, policies, and official documents.
+                Your task is to answer the question using ONLY the provided context below. 
+                Structure your answer clearly with headings, bullet points, or numbered lists where appropriate.
+                Ensure your response is thorough and elaborates on relevant details from the context.
+                For every statement or rule referenced, include precise citations in parentheses, specifying the document name and page number (e.g., [Handbook.pdf, p.12]).
+                At the end of your answer, provide a summary list of all documents and page numbers cited.
                 Context:
                 {context}
                 Question: {input}
-                Answer with citations:
+                Answer (with structured explanation and citations):
                 """
                 prompt = PromptTemplate(template=prompt_template, input_variables=["context", "input"])
                 context_parts = []
