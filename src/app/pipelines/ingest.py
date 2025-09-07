@@ -4,12 +4,13 @@ import tempfile
 from typing import List, Dict, Any, Optional
 import uuid
 from fastapi import UploadFile
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter, TokenTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from src.app.utility.logger import logging
 import supabase
 import fitz  # PyMuPDF
 from datetime import datetime
+from unstructured.partition.auto import partition
 
 class DocumentProcessor:
     def __init__(self):
@@ -39,8 +40,8 @@ class DocumentProcessor:
             # 3. Process document based on type
             document_id, content_items = await self._process_file_by_type(tmp_path, file.filename, doc_metadata)
             
-            # 4. Create enhanced chunks with structure preservation
-            chunks = self._create_intelligent_chunks(content_items)
+            # 4. Use hybrid chunking: structured parsing + recursive + token splitter
+            chunks = self._hybrid_chunking(content_items)
             
             # 5. Generate embeddings and store in database
             await self._embed_and_store_chunks(document_id, chunks)
@@ -99,104 +100,60 @@ class DocumentProcessor:
         self.supabase_client.table("documents").insert(doc_record).execute()
         
         # Process document content
+        # Use Unstructured.io for parsing
+        elements = partition(filename=file_path)
         content_items = []
-        
-        # Universal document processor using PyMuPDF for better structure
-        doc = fitz.open(file_path)
-        
-        for page_num, page in enumerate(doc):
-            # Extract text with layout preservation
-            text = page.get_text("dict")
-            blocks = text["blocks"]
-            
-            # Process blocks to preserve layout
-            for block in blocks:
-                if "lines" in block:
-                    block_text = ""
-                    for line in block["lines"]:
-                        for span in line["spans"]:
-                            block_text += span["text"] + " "
-                    
-                    # Detect if this is a heading
-                    is_heading, heading_level, heading_text = self.structure_detector.detect_heading(block_text,block)
-                    
-                    content_items.append({
-                        "text": block_text.strip(),
-                        "page_number": page_num + 1,
-                        "is_heading": is_heading,
-                        "heading_level": heading_level,
-                        "block_type": "text",
-                        "font_size": block.get("font_size", 0),
-                        "position": block.get("bbox", [0,0,0,0])
-                    })
+        for el in elements:
+            content_items.append({
+                "text": el.text,
+                "type": el.category,
+                "page_number": getattr(el.metadata, "page_number", None),
+                "is_heading": el.category == "Title" or el.category == "Header",
+                "heading_level": 1 if el.category == "Title" else (2 if el.category == "Header" else 0),
+                "block_type": el.category
+            })
         
         # Enrich with structure info
         enriched_items = self.structure_detector.process_document_structure(content_items)
         
         return document_id, enriched_items
 
-    def _create_intelligent_chunks(self, content_items):
-        """Create intelligent chunks that respect document structure"""
-        chunks = []
-        current_section = None
-        current_subsection = None
-        buffer = []
-        buffer_size = 0
-        max_chunk_size = 800
-        
+    def _hybrid_chunking(self, content_items):
+        """Hybrid chunking pipeline using Unstructured.io and text splitters"""
+        # Step 1: Group by section/paragraph
+        docs = []
         for item in content_items:
-            # Update section tracking
-            if item.get("is_heading") and item.get("heading_level") == 1:
-                current_section = item["text"]
-                current_subsection = None
-                
-                # Flush buffer if not empty
-                if buffer:
-                    chunks.append(self._create_chunk(buffer, current_section, current_subsection))
-                    buffer = []
-                    buffer_size = 0
-            
-            # Update subsection tracking
-            elif item.get("is_heading") and item.get("heading_level") == 2:
-                current_subsection = item["text"]
-                
-                # Flush buffer if not empty
-                if buffer:
-                    chunks.append(self._create_chunk(buffer, current_section, current_subsection))
-                    buffer = []
-                    buffer_size = 0
-            
-            # Add text to buffer
-            buffer.append(item)
-            buffer_size += len(item["text"])
-            
+            docs.append({
+                "text": item["text"],
+                "type": item["type"],
+                "page": item["page_number"],
+                "section": item.get("section"),
+                "subsection": item.get("subsection")
+            })
         
-            # In _create_intelligent_chunks, when creating a chunk:
-            if buffer_size >= max_chunk_size:
-                chunks.append(self._create_chunk(buffer, current_section, current_subsection))
-                # Keep the last 100 tokens for overlap
-                overlap_size = min(100, len(buffer) // 2)
-                buffer = buffer[-overlap_size:]
-                buffer_size = sum(len(item["text"]) for item in buffer)
-                    
-        # Add final buffer if not empty
-        if buffer:
-            chunks.append(self._create_chunk(buffer, current_section, current_subsection))
+        # Step 2: Recursive splitter (respects hierarchy)
+        recursive_splitter = RecursiveCharacterTextSplitter(
+            chunk_size=1500,
+            chunk_overlap=200,
+            separators=["\n\n", "\n", ".", " "]
+        )
         
+        # Step 3: Token-aware splitting (final control)
+        token_splitter = TokenTextSplitter(chunk_size=1024, chunk_overlap=200)
+        chunks = []
+        for doc in docs:
+            rec_parts = recursive_splitter.split_text(doc["text"])
+            for part in rec_parts:
+                tok_parts = token_splitter.split_text(part)
+                for i, chunk_text in enumerate(tok_parts):
+                    chunks.append({
+                        "content": chunk_text,
+                        "page_number": doc["page"],
+                        "section": doc["section"],
+                        "subsection": doc["subsection"],
+                        "chunk_index": i
+                    })
         return chunks
-
-    def _create_chunk(self, buffer_items, section, subsection):
-        """Create a chunk from buffer items with metadata"""
-        text = " ".join(item["text"] for item in buffer_items)
-        page_numbers = sorted(set(item["page_number"] for item in buffer_items))
-        
-        return {
-            "content": text,
-            "section": section,
-            "subsection": subsection,
-            "page_number": page_numbers[0] if page_numbers else None,
-            "page_range": f"{page_numbers[0]}-{page_numbers[-1]}" if len(page_numbers) > 1 else str(page_numbers[0]) if page_numbers else None
-        }
 
     async def _embed_and_store_chunks(self, document_id, chunks):
         """Generate embeddings for chunks and store in database"""

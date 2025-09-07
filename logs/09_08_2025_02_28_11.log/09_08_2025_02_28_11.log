@@ -1,0 +1,510 @@
+[ 2025-09-08 02:28:40,454 ] 219 sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: mps
+[ 2025-09-08 02:28:40,454 ] 227 sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: BAAI/bge-small-en-v1.5
+[ 2025-09-08 02:28:45,523 ] 219 sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: mps
+[ 2025-09-08 02:28:45,523 ] 227 sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: BAAI/bge-small-en-v1.5
+[ 2025-09-08 02:29:28,974 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=id&is_current=eq.True&filename=ilike.%251706.03762v7.pdf%25 "HTTP/2 200 OK"
+[ 2025-09-08 02:29:29,217 ] 1025 httpx - INFO - HTTP Request: PATCH https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?id=eq.ae596a18-f2af-4994-bd1b-5d600fc9684d "HTTP/2 200 OK"
+[ 2025-09-08 02:29:29,481 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents "HTTP/2 201 Created"
+[ 2025-09-08 02:30:00,592 ] 1095 matplotlib.font_manager - WARNING - Matplotlib is building the font cache; this may take a moment.
+[ 2025-09-08 02:30:08,205 ] 1107 matplotlib.font_manager - INFO - Failed to extract font properties from /System/Library/Fonts/Apple Color Emoji.ttc: Could not set the fontsize (invalid pixel size; error code 0x17)
+[ 2025-09-08 02:30:08,220 ] 1107 matplotlib.font_manager - INFO - Failed to extract font properties from /System/Library/Fonts/Supplemental/NISC18030.ttf: Could not set the fontsize (invalid pixel size; error code 0x17)
+[ 2025-09-08 02:30:08,234 ] 1107 matplotlib.font_manager - INFO - Failed to extract font properties from /System/Library/Fonts/LastResort.otf: tuple indices must be integers or slices, not str
+[ 2025-09-08 02:30:08,367 ] 1639 matplotlib.font_manager - INFO - generated new fontManager
+[ 2025-09-08 02:30:20,774 ] 13 pikepdf._core - INFO - pikepdf C++ to Python logger bridge initialized
+[ 2025-09-08 02:30:29,529 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:29,805 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:29,999 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:30,239 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:30,535 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:30,716 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:30,887 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:31,123 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:31,283 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:31,394 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:31,561 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:31,727 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:31,837 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:31,989 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:32,151 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:32,352 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:32,828 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:32,992 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:33,111 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:33,221 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:33,327 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:33,495 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:33,662 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:33,827 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:33,988 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:34,155 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:34,284 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:34,394 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:34,552 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:34,727 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:34,918 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:35,092 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:35,207 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:35,384 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:35,563 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:35,675 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:35,851 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:36,026 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:36,141 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:36,256 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:36,367 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:36,485 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:36,599 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:36,775 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:36,947 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:37,064 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:37,236 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:37,350 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:37,523 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:37,643 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:37,761 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:37,883 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:38,058 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:38,166 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:38,272 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:38,455 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:38,569 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:38,746 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:38,866 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:39,032 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:39,198 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:39,321 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:39,435 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:39,550 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:39,729 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:39,834 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:39,940 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:40,051 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:40,181 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:40,294 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:40,423 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:40,605 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:40,713 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:40,893 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:41,062 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:41,167 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:41,280 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:41,444 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:41,564 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:41,729 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:41,845 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:42,011 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:42,172 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:42,282 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:42,466 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:42,571 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:42,771 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:42,892 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:42,997 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:43,197 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:43,321 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:43,445 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:43,567 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:43,761 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:43,878 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:44,078 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:44,285 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:44,489 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:44,609 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:44,808 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:45,011 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:45,129 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:45,249 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:45,446 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:45,564 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:45,772 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:45,971 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:46,093 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:46,219 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:46,430 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:46,627 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:46,751 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:46,875 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:46,998 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:47,208 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:47,330 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:47,451 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:47,553 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:47,747 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:47,853 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:48,047 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:48,165 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:48,283 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:48,399 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:48,510 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:48,628 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:48,765 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:48,884 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:49,088 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:49,194 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:49,321 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:49,427 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:49,553 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:49,756 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:49,873 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:49,974 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:50,085 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:50,207 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:50,310 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:50,503 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:50,611 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:50,734 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:50,850 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:50,972 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:51,089 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:51,313 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:51,433 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:51,555 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:51,750 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:51,859 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:51,981 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:52,183 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:52,302 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:52,500 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:52,602 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:52,719 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:52,825 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:52,935 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:53,037 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:53,156 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:53,262 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:53,364 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:53,468 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:53,571 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:53,682 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:53,787 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:53,902 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:54,007 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:54,113 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:54,216 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:54,343 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:54,450 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:54,556 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:54,665 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:54,765 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:54,870 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:54,971 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:55,089 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:55,200 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:55,300 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:55,401 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:55,516 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:55,713 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:55,828 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:55,941 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:56,049 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:56,170 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:56,292 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:56,411 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:56,523 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:56,629 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:56,758 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:56,883 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:57,079 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:57,307 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:57,429 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:57,632 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:57,755 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:57,893 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:58,031 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:58,149 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:58,270 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:58,374 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:58,573 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:58,767 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:58,961 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:59,155 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:59,274 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:59,396 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:59,500 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:59,692 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:59,811 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:30:59,934 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:00,058 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:00,181 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:00,293 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:00,399 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:00,512 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:00,877 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:00,998 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:01,190 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:01,307 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:01,427 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:01,545 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:01,652 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:01,773 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:01,891 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:02,007 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:02,126 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:02,246 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:02,353 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:02,484 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:02,614 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:02,732 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:02,853 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:02,971 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:03,160 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:03,282 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:03,400 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:03,520 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:03,640 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:03,756 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:03,864 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:03,980 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:04,175 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:04,283 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:04,384 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:04,500 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:04,616 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:04,724 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:04,842 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:04,958 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:05,075 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:05,187 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:05,380 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:05,576 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:05,695 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:05,816 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:05,921 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:06,036 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:06,224 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:06,414 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:06,529 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:06,648 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:06,753 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:06,868 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:06,985 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:07,086 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:07,202 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:07,320 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:07,434 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:07,553 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:07,671 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:07,863 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:07,984 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:08,182 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:08,370 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:08,475 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:08,591 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:08,775 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:08,888 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:09,004 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:09,117 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:09,230 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:09,332 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:09,435 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:09,538 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:09,637 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:09,737 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:09,838 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:09,939 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:10,044 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:10,147 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:10,244 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:10,347 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:10,446 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:10,546 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:10,664 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:10,764 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:10,867 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:11,187 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:11,289 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:11,386 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:11,488 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:11,593 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:11,698 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:11,793 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:11,891 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:11,989 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:12,093 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:12,213 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:12,317 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:12,416 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:12,514 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:12,614 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:12,713 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:12,813 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:12,912 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:13,013 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:13,113 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:13,209 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:13,316 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:13,424 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:13,519 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:13,618 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:13,714 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:13,811 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:13,914 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:14,008 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:14,106 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:14,202 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:14,308 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:14,407 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:14,505 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:14,609 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:14,705 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:14,804 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:14,899 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:14,996 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:15,093 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:15,191 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:15,289 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:15,394 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:15,491 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:15,591 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:15,689 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:15,792 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:15,893 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:15,990 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:16,088 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:16,187 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:16,303 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:16,411 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:16,507 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:16,605 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:16,699 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:16,800 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:16,900 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:17,000 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:17,100 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:17,196 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:17,291 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:17,391 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:17,491 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:17,595 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:17,694 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:17,797 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:17,893 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:17,988 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:18,089 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:18,190 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:18,306 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:18,413 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:18,515 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:18,619 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:18,716 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:18,815 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:18,909 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:19,006 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:19,117 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:19,218 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:19,315 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:19,412 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:19,511 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:19,611 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:19,707 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:19,812 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:19,911 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:20,012 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:20,108 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:20,204 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:20,322 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:31:20,422 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/document_chunks "HTTP/2 201 Created"
+[ 2025-09-08 02:32:01,030 ] 26 root - INFO - Processing search: 'what is attention mechanism'
+[ 2025-09-08 02:33:16,046 ] 110 root - ERROR - Exact search error: [Errno 65] No route to host
+[ 2025-09-08 02:33:16,047 ] 30 root - INFO - Found 0 exact matches
+[ 2025-09-08 02:33:16,137 ] 138 root - ERROR - Semantic search error: [Errno 65] No route to host
+[ 2025-09-08 02:33:16,137 ] 34 root - INFO - Found 0 semantic matches
+[ 2025-09-08 02:33:16,137 ] 38 root - INFO - Combined into 0 results
+[ 2025-09-08 02:33:16,137 ] 42 root - INFO - Final results after version filtering: 0
+[ 2025-09-08 02:34:36,809 ] 26 root - INFO - Processing search: 'what is attention mechanism'
+[ 2025-09-08 02:34:36,813 ] 110 root - ERROR - Exact search error: [Errno 65] No route to host
+[ 2025-09-08 02:34:36,813 ] 30 root - INFO - Found 0 exact matches
+[ 2025-09-08 02:34:36,876 ] 138 root - ERROR - Semantic search error: [Errno 65] No route to host
+[ 2025-09-08 02:34:36,876 ] 34 root - INFO - Found 0 semantic matches
+[ 2025-09-08 02:34:36,876 ] 38 root - INFO - Combined into 0 results
+[ 2025-09-08 02:34:36,876 ] 42 root - INFO - Final results after version filtering: 0
+[ 2025-09-08 02:34:41,484 ] 26 root - INFO - Processing search: 'what is attention mechanism'
+[ 2025-09-08 02:34:41,488 ] 110 root - ERROR - Exact search error: [Errno 65] No route to host
+[ 2025-09-08 02:34:41,489 ] 30 root - INFO - Found 0 exact matches
+[ 2025-09-08 02:34:41,539 ] 138 root - ERROR - Semantic search error: [Errno 65] No route to host
+[ 2025-09-08 02:34:41,539 ] 34 root - INFO - Found 0 semantic matches
+[ 2025-09-08 02:34:41,539 ] 38 root - INFO - Combined into 0 results
+[ 2025-09-08 02:34:41,539 ] 42 root - INFO - Final results after version filtering: 0
+[ 2025-09-08 02:34:41,984 ] 26 root - INFO - Processing search: 'what is attention mechanism'
+[ 2025-09-08 02:34:41,987 ] 110 root - ERROR - Exact search error: [Errno 65] No route to host
+[ 2025-09-08 02:34:41,987 ] 30 root - INFO - Found 0 exact matches
+[ 2025-09-08 02:34:42,010 ] 138 root - ERROR - Semantic search error: [Errno 65] No route to host
+[ 2025-09-08 02:34:42,010 ] 34 root - INFO - Found 0 semantic matches
+[ 2025-09-08 02:34:42,010 ] 38 root - INFO - Combined into 0 results
+[ 2025-09-08 02:34:42,010 ] 42 root - INFO - Final results after version filtering: 0
+[ 2025-09-08 02:34:42,161 ] 26 root - INFO - Processing search: 'what is attention mechanism'
+[ 2025-09-08 02:34:42,164 ] 110 root - ERROR - Exact search error: [Errno 65] No route to host
+[ 2025-09-08 02:34:42,165 ] 30 root - INFO - Found 0 exact matches
+[ 2025-09-08 02:34:42,186 ] 138 root - ERROR - Semantic search error: [Errno 65] No route to host
+[ 2025-09-08 02:34:42,186 ] 34 root - INFO - Found 0 semantic matches
+[ 2025-09-08 02:34:42,186 ] 38 root - INFO - Combined into 0 results
+[ 2025-09-08 02:34:42,186 ] 42 root - INFO - Final results after version filtering: 0
+[ 2025-09-08 02:34:42,334 ] 26 root - INFO - Processing search: 'what is attention mechanism'
+[ 2025-09-08 02:34:42,337 ] 110 root - ERROR - Exact search error: [Errno 65] No route to host
+[ 2025-09-08 02:34:42,337 ] 30 root - INFO - Found 0 exact matches
+[ 2025-09-08 02:34:42,360 ] 138 root - ERROR - Semantic search error: [Errno 65] No route to host
+[ 2025-09-08 02:34:42,360 ] 34 root - INFO - Found 0 semantic matches
+[ 2025-09-08 02:34:42,360 ] 38 root - INFO - Combined into 0 results
+[ 2025-09-08 02:34:42,360 ] 42 root - INFO - Final results after version filtering: 0
+[ 2025-09-08 02:34:42,488 ] 26 root - INFO - Processing search: 'what is attention mechanism'
+[ 2025-09-08 02:34:42,496 ] 110 root - ERROR - Exact search error: [Errno 65] No route to host
+[ 2025-09-08 02:34:42,496 ] 30 root - INFO - Found 0 exact matches
+[ 2025-09-08 02:34:42,519 ] 138 root - ERROR - Semantic search error: [Errno 65] No route to host
+[ 2025-09-08 02:34:42,519 ] 34 root - INFO - Found 0 semantic matches
+[ 2025-09-08 02:34:42,519 ] 38 root - INFO - Combined into 0 results
+[ 2025-09-08 02:34:42,519 ] 42 root - INFO - Final results after version filtering: 0
+[ 2025-09-08 02:34:42,646 ] 26 root - INFO - Processing search: 'what is attention mechanism'
+[ 2025-09-08 02:34:42,649 ] 110 root - ERROR - Exact search error: [Errno 65] No route to host
+[ 2025-09-08 02:34:42,649 ] 30 root - INFO - Found 0 exact matches
+[ 2025-09-08 02:34:42,671 ] 138 root - ERROR - Semantic search error: [Errno 65] No route to host
+[ 2025-09-08 02:34:42,671 ] 34 root - INFO - Found 0 semantic matches
+[ 2025-09-08 02:34:42,671 ] 38 root - INFO - Combined into 0 results
+[ 2025-09-08 02:34:42,671 ] 42 root - INFO - Final results after version filtering: 0
+[ 2025-09-08 02:34:42,818 ] 26 root - INFO - Processing search: 'what is attention mechanism'
+[ 2025-09-08 02:34:42,822 ] 110 root - ERROR - Exact search error: [Errno 65] No route to host
+[ 2025-09-08 02:34:42,822 ] 30 root - INFO - Found 0 exact matches
+[ 2025-09-08 02:34:42,844 ] 138 root - ERROR - Semantic search error: [Errno 65] No route to host
+[ 2025-09-08 02:34:42,845 ] 34 root - INFO - Found 0 semantic matches
+[ 2025-09-08 02:34:42,845 ] 38 root - INFO - Combined into 0 results
+[ 2025-09-08 02:34:42,845 ] 42 root - INFO - Final results after version filtering: 0
+[ 2025-09-08 02:35:09,857 ] 26 root - INFO - Processing search: 'what is attention mechanism'
+[ 2025-09-08 02:35:09,862 ] 110 root - ERROR - Exact search error: [Errno 65] No route to host
+[ 2025-09-08 02:35:09,862 ] 30 root - INFO - Found 0 exact matches
+[ 2025-09-08 02:35:09,917 ] 138 root - ERROR - Semantic search error: [Errno 65] No route to host
+[ 2025-09-08 02:35:09,917 ] 34 root - INFO - Found 0 semantic matches
+[ 2025-09-08 02:35:09,917 ] 38 root - INFO - Combined into 0 results
+[ 2025-09-08 02:35:09,917 ] 42 root - INFO - Final results after version filtering: 0
+[ 2025-09-08 02:38:23,917 ] 26 root - INFO - Processing search: 'what is attention mechanism'
+[ 2025-09-08 02:38:53,922 ] 110 root - ERROR - Exact search error: [Errno 8] nodename nor servname provided, or not known
+[ 2025-09-08 02:38:53,923 ] 30 root - INFO - Found 0 exact matches
+[ 2025-09-08 02:39:24,004 ] 138 root - ERROR - Semantic search error: [Errno 8] nodename nor servname provided, or not known
+[ 2025-09-08 02:39:24,005 ] 34 root - INFO - Found 0 semantic matches
+[ 2025-09-08 02:39:24,005 ] 38 root - INFO - Combined into 0 results
+[ 2025-09-08 02:39:24,005 ] 42 root - INFO - Final results after version filtering: 0
+[ 2025-09-08 02:46:04,180 ] 26 root - INFO - Processing search: 'what is attention mechanism'
+[ 2025-09-08 02:46:34,183 ] 110 root - ERROR - Exact search error: [Errno 8] nodename nor servname provided, or not known
+[ 2025-09-08 02:46:34,183 ] 30 root - INFO - Found 0 exact matches
+[ 2025-09-08 02:47:04,242 ] 138 root - ERROR - Semantic search error: [Errno 8] nodename nor servname provided, or not known
+[ 2025-09-08 02:47:04,243 ] 34 root - INFO - Found 0 semantic matches
+[ 2025-09-08 02:47:04,243 ] 38 root - INFO - Combined into 0 results
+[ 2025-09-08 02:47:04,243 ] 42 root - INFO - Final results after version filtering: 0
+[ 2025-09-08 02:51:32,306 ] 26 root - INFO - Processing search: 'what is attention mechanism'
+[ 2025-09-08 02:51:33,503 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/rpc/search_document_chunks_improved "HTTP/2 400 Bad Request"
+[ 2025-09-08 02:51:33,505 ] 110 root - ERROR - Exact search error: {'message': 'structure of query does not match function result type', 'code': '42804', 'hint': None, 'details': 'Returned type real does not match expected type double precision in column 7.'}
+[ 2025-09-08 02:51:33,505 ] 30 root - INFO - Found 0 exact matches
+[ 2025-09-08 02:51:33,940 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/rpc/match_documents "HTTP/2 200 OK"
+[ 2025-09-08 02:51:33,943 ] 132 root - INFO - Sample semantic match (sim=0.807): Attention mechanisms have become an integral part ...
+[ 2025-09-08 02:51:34,070 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:51:34,285 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:51:34,509 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:51:34,715 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:51:34,817 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:51:35,013 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:51:35,121 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:51:35,232 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:51:35,448 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:51:35,575 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:51:35,575 ] 34 root - INFO - Found 10 semantic matches
+[ 2025-09-08 02:51:35,575 ] 38 root - INFO - Combined into 10 results
+[ 2025-09-08 02:51:35,575 ] 42 root - INFO - Final results after version filtering: 10
+[ 2025-09-08 02:51:44,691 ] 75 root - INFO - LLM answer generated successfully.
