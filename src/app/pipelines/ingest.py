@@ -258,7 +258,6 @@ class AdaptiveStructureDetector:
         ]
     
 
-
     def detect_heading(self, text, block=None):
         """Detect if text is a heading and determine level using font information and text patterns"""
         # Check if empty
@@ -332,8 +331,19 @@ class AdaptiveStructureDetector:
         
         # Not a heading
         return False, 0, text
+  
 
 
+
+    def _clean_heading_text(self, text):
+        """Extract only the heading part from text"""
+        # Try to match common heading patterns
+        heading_match = re.match(r'^(\d+(\.\d+)*\s+[A-Za-z][^\n\.]{0,50})', text)
+        if heading_match:
+            return heading_match.group(1).strip()
+            
+        # Otherwise take just the first line/sentence
+        return text.split('\n')[0].strip()[:50]
     
 
     def process_document_structure(self, content_items):

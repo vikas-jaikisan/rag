@@ -230,36 +230,56 @@ class RetrievalSystem:
         filtered_results.sort(key=lambda x: x.get('score', 0), reverse=True)
         
         return filtered_results
-    
+        
+    # Replace the _format_results method with this improved version:
+
     def _format_results(self, results):
-        """Format results for presentation"""
+        """Format results for presentation with proper citations"""
         formatted_results = []
         
         for result in results:
-            # Create citation
+            # Extract just the section title (first 50 chars max)
+            section_title = self._extract_section_title(result.get('section', ''))
+            subsection_title = self._extract_section_title(result.get('subsection', ''))
+            
+            # Create concise citation
             citation = f"{result.get('filename', 'Unknown document')}"
-            if result.get('version'):
+            if result.get('version') and result.get('version') != 'string':
                 citation += f", v{result.get('version')}"
             if result.get('page_number'):
                 citation += f", p.{result.get('page_number')}"
-            if result.get('section'):
-                citation += f", {result.get('section')}"
-            if result.get('subsection'):
-                citation += f", {result.get('subsection')}"
+            if section_title:
+                citation += f", §{section_title}"
+            if subsection_title:
+                citation += f", {subsection_title}"
             
             formatted_result = {
                 'text': result['content'],
                 'metadata': {
                     'filename': result.get('filename', 'Unknown'),
                     'page_number': result.get('page_number'),
-                    'section': result.get('section'),
-                    'subsection': result.get('subsection'),
+                    'section': section_title,
+                    'subsection': subsection_title,
                     'version': result.get('version'),
                     'citation': citation,
-                    'relevance': round(result.get('score', 0) * 100)  # As percentage
+                    'relevance': round(result.get('score', 0) * 100)
                 }
             }
             
             formatted_results.append(formatted_result)
         
         return formatted_results
+
+    def _extract_section_title(self, text):
+        """Extract a clean section title from potentially longer text"""
+        if not text:
+            return ""
+        
+        # If text contains a period or colon, take only what's before it
+        title_match = re.match(r'^([\d\.]+\s*[A-Za-z][^\.:]*)[\.:](.*)', text)
+        if title_match:
+            return title_match.group(1).strip()
+        
+        # Otherwise limit to first 50 characters or first sentence
+        text = text.split('\n')[0].split('. ')[0]
+        return text[:50].strip()
