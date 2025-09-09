@@ -1,0 +1,24 @@
+[ 2025-09-10 00:10:43,233 ] 219 sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: mps
+[ 2025-09-10 00:10:43,233 ] 227 sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: BAAI/bge-small-en-v1.5
+[ 2025-09-10 00:10:51,312 ] 219 sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: mps
+[ 2025-09-10 00:10:51,312 ] 227 sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: BAAI/bge-small-en-v1.5
+[ 2025-09-10 00:11:03,802 ] 26 root - INFO - Processing search: 'what is attention mechanism'
+[ 2025-09-10 00:11:06,329 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/rpc/search_document_chunks_improved "HTTP/2 400 Bad Request"
+[ 2025-09-10 00:11:06,330 ] 110 root - ERROR - Exact search error: {'message': 'structure of query does not match function result type', 'code': '42804', 'hint': None, 'details': 'Returned type real does not match expected type double precision in column 7.'}
+[ 2025-09-10 00:11:06,330 ] 30 root - INFO - Found 0 exact matches
+[ 2025-09-10 00:11:07,340 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/rpc/match_documents "HTTP/2 200 OK"
+[ 2025-09-10 00:11:07,342 ] 132 root - INFO - Sample semantic match (sim=0.807): Attention mechanisms have become an integral part ...
+[ 2025-09-10 00:11:09,186 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-10 00:11:09,418 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-10 00:11:09,646 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-10 00:11:09,851 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-10 00:11:10,034 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-10 00:11:10,205 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-10 00:11:10,374 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-10 00:11:10,547 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-10 00:11:10,735 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-10 00:11:10,917 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-10 00:11:10,917 ] 34 root - INFO - Found 10 semantic matches
+[ 2025-09-10 00:11:10,917 ] 38 root - INFO - Combined into 10 results
+[ 2025-09-10 00:11:10,917 ] 42 root - INFO - Final results after version filtering: 10
+[ 2025-09-10 00:11:16,748 ] 75 root - INFO - LLM answer generated successfully.

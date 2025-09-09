@@ -508,3 +508,23 @@
 [ 2025-09-08 02:51:35,575 ] 38 root - INFO - Combined into 10 results
 [ 2025-09-08 02:51:35,575 ] 42 root - INFO - Final results after version filtering: 10
 [ 2025-09-08 02:51:44,691 ] 75 root - INFO - LLM answer generated successfully.
+[ 2025-09-08 02:59:09,899 ] 26 root - INFO - Processing search: 'what is attention is all you need'
+[ 2025-09-08 02:59:10,923 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/rpc/search_document_chunks_improved "HTTP/2 400 Bad Request"
+[ 2025-09-08 02:59:10,923 ] 110 root - ERROR - Exact search error: {'message': 'structure of query does not match function result type', 'code': '42804', 'hint': None, 'details': 'Returned type real does not match expected type double precision in column 7.'}
+[ 2025-09-08 02:59:10,923 ] 30 root - INFO - Found 0 exact matches
+[ 2025-09-08 02:59:11,308 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/rpc/match_documents "HTTP/2 200 OK"
+[ 2025-09-08 02:59:11,310 ] 132 root - INFO - Sample semantic match (sim=0.947): Attention Is All You Need...
+[ 2025-09-08 02:59:11,409 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:59:11,609 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:59:11,701 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:59:11,788 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:59:11,884 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:59:11,973 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:59:12,071 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:59:12,173 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:59:12,282 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:59:12,378 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=%2A&id=eq.78b5410c-dd10-474e-93a9-742e1c4b3c54 "HTTP/2 200 OK"
+[ 2025-09-08 02:59:12,379 ] 34 root - INFO - Found 10 semantic matches
+[ 2025-09-08 02:59:12,379 ] 38 root - INFO - Combined into 10 results
+[ 2025-09-08 02:59:12,379 ] 42 root - INFO - Final results after version filtering: 10
+[ 2025-09-08 02:59:24,390 ] 75 root - INFO - LLM answer generated successfully.
