@@ -199,44 +199,53 @@ class RetrievalSystem:
         return results
     
 
-    
     def _filter_by_version_precedence(self, results):
-        """Filter results to respect version precedence"""
-        # Group by section to identify duplicates
-        sections = {}
+        """
+        Filters results to show only the most relevant version of a given piece of content.
+        If two chunks seem to be the same content from different document versions,
+        it prioritizes the one from the 'current' document.
+        """
+        # A dictionary to track the best version of a piece of content
+        # Key: A tuple of (filename_without_version, section, subsection)
+        # Value: The best result object seen so far for that key
+        best_results_map = {}
         
         for result in results:
-            # Create a key based on section+subsection content
-            section_key = (result.get('section', ''), result.get('subsection', ''))
-            content_sample = result['content'][:100]  # Use content sample as tie-breaker
-            key = (section_key, content_sample)
+            # Normalize the filename to remove version info for accurate grouping
+            base_filename = re.sub(r'_v\d+(\.\d+)?', '', result.get('filename', ''))
             
-            if key not in sections:
-                sections[key] = []
-                
-            sections[key].append(result)
-        
-        # For each section, keep only the newest version
-        filtered_results = []
-        
-        for section_matches in sections.values():
-            if len(section_matches) == 1:
-                filtered_results.append(section_matches[0])
+            # Create a key to identify the content's origin
+            # We no longer use a fragile content sample here.
+            content_key = (
+                base_filename,
+                result.get('section'),
+                result.get('subsection')
+            )
+            
+            # If we haven't seen this content before, or if the new result is a better version, update it
+            existing_result = best_results_map.get(content_key)
+            if not existing_result:
+                best_results_map[content_key] = result
             else:
-                # Sort by is_current and version
-                section_matches.sort(
-                    key=lambda x: (x.get('is_current', False), x.get('version', '')), 
-                    reverse=True
-                )
-                filtered_results.append(section_matches[0])
-        
-        # Re-sort by score
+                # Prioritization logic: 'is_current' is the most important factor
+                is_current = result.get('is_current', False)
+                existing_is_current = existing_result.get('is_current', False)
+                
+                # The new result is better if it's 'current' and the old one isn't
+                if is_current and not existing_is_current:
+                    best_results_map[content_key] = result
+                # If both are 'current' or both are not, we can fall back to the highest score
+                elif is_current == existing_is_current and result.get('score', 0) > existing_result.get('score', 0):
+                    best_results_map[content_key] = result
+
+        # Return the unique, best-version results, re-sorted by their original score
+        filtered_results = list(best_results_map.values())
         filtered_results.sort(key=lambda x: x.get('score', 0), reverse=True)
         
         return filtered_results
-        
-    # Replace the _format_results method with this improved version:
 
+
+        
     def _format_results(self, results):
         """Format results for presentation with proper citations"""
         formatted_results = []

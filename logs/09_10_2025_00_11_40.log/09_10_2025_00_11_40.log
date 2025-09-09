@@ -1,4 +1,0 @@
-[ 2025-09-10 00:11:51,116 ] 219 sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: mps
-[ 2025-09-10 00:11:51,117 ] 227 sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: BAAI/bge-small-en-v1.5
-[ 2025-09-10 00:11:57,682 ] 219 sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: mps
-[ 2025-09-10 00:11:57,682 ] 227 sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: BAAI/bge-small-en-v1.5

@@ -36,7 +36,7 @@ class QueryRequest(BaseModel):
     limit: int = 5
     min_similarity: float = 0.15
 
-@app.post("/documents/upload")
+@app.post("/upload")
 async def upload_document(
     file: UploadFile = File(...),
     description: str = Form(""),
@@ -44,10 +44,10 @@ async def upload_document(
     force_new_version: bool = Form(False)
 ):
     """Upload and process a document"""
-    result = await document_processor.process_document(file, description, version)
+    result = await document_processor.process_document(file, description, version, force_new_version)
     return result
 
-@app.post("/documents/search")
+@app.post("/search")
 async def search_documents(request: QueryRequest):
     """Search documents with hybrid approach"""
     results = retrieval_system.search(

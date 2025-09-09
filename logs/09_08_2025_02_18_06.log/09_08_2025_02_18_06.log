@@ -1,7 +1,0 @@
-[ 2025-09-08 02:18:18,262 ] 219 sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: mps
-[ 2025-09-08 02:18:18,262 ] 227 sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: BAAI/bge-small-en-v1.5
-[ 2025-09-08 02:18:23,402 ] 219 sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: mps
-[ 2025-09-08 02:18:23,402 ] 227 sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: BAAI/bge-small-en-v1.5
-[ 2025-09-08 02:19:38,130 ] 1025 httpx - INFO - HTTP Request: GET https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents?select=id&is_current=eq.True&filename=ilike.%251706.03762v7.pdf%25 "HTTP/2 200 OK"
-[ 2025-09-08 02:19:38,317 ] 1025 httpx - INFO - HTTP Request: POST https://hbaywmiikibdcflhhdnt.supabase.co/rest/v1/documents "HTTP/2 201 Created"
-[ 2025-09-08 02:19:38,367 ] 59 root - ERROR - Document processing error: partition_pdf() is not available because one or more dependencies are not installed. Use: pip install "unstructured[pdf]" (including quotes) to install the required dependencies

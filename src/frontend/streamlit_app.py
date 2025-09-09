@@ -31,7 +31,7 @@ with st.form("ingest_form"):
             data["version"] = version
         with st.spinner("Ingesting document..."):
             try:
-                r = requests.post(f"{API_URL}/documents/upload", files=files, data=data, timeout=180)
+                r = requests.post(f"{API_URL}/upload", files=files, data=data, timeout=180)
                 result = r.json()
                 st.success(f"Document ingested successfully!")
                 st.json(result)
@@ -58,7 +58,7 @@ if search_btn and query:
     }
     with st.spinner("Searching..."):
         try:
-            r = requests.post(f"{API_URL}/documents/search", json=payload, timeout=120)
+            r = requests.post(f"{API_URL}/search", json=payload, timeout=120)
             data = r.json()
             # Handle nested response for matches and answer
             matches = data.get("matches", [])

@@ -23,30 +23,24 @@ class DocumentProcessor:
         # Supabase setup
         self.supabase_client = supabase.create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
         
-        # Initialize document structure detection
-        self.structure_detector = AdaptiveStructureDetector()
 
-    async def process_document(self, file: UploadFile, description: str = "", version: Optional[str] = None):
-        """Process any document type with adaptive structure detection"""
+    async def process_document(self, file: UploadFile, description: str = "", version: Optional[str] = None, force_new_version: bool = False):
+        """Process any document type with our robust ingestion pipeline"""
         try:
-            # 1. Save temporary file
             with tempfile.NamedTemporaryFile(delete=False, suffix=os.path.splitext(file.filename)[1]) as tmp:
                 tmp.write(file.file.read())
                 tmp_path = tmp.name
             
-            # 2. Extract document metadata and version
             doc_metadata = self._extract_document_metadata(file.filename, description, version)
             
-            # 3. Process document based on type
-            document_id, content_items = await self._process_file_by_type(tmp_path, file.filename, doc_metadata)
+            # This now returns the final, processed chunks directly
+            document_id, chunks = await self._process_file_by_type(tmp_path, file.filename, doc_metadata, force_new_version)
             
-            # 4. Use hybrid chunking: structured parsing + recursive + token splitter
-            chunks = self._hybrid_chunking(content_items)
+            logging.info(f"Generated {len(chunks)} chunks for document {document_id}")
             
-            # 5. Generate embeddings and store in database
+            # Embed and store the high-quality chunks
             await self._embed_and_store_chunks(document_id, chunks)
             
-            # 6. Clean up
             os.unlink(tmp_path)
             
             return {
@@ -74,12 +68,12 @@ class DocumentProcessor:
             "upload_date": datetime.now().isoformat()
         }
 
-    async def _process_file_by_type(self, file_path, filename, metadata):
-        """Process file based on type with universal structure detection"""
-        suffix = os.path.splitext(filename)[1].lower()
+
+    async def _process_file_by_type(self, file_path, filename, metadata, force_new_version: bool = False):
+        """Processes the file using Unstructured.io and our new chunking strategy."""
         document_id = str(uuid.uuid4())
         
-        # Create document record
+        # Create document record in Supabase
         doc_record = {
             "id": document_id,
             "filename": metadata["filename"],
@@ -89,71 +83,102 @@ class DocumentProcessor:
             "is_current": True
         }
         
-        # Check for superseded document
-        superseded = await self._find_superseded_document(metadata["filename"], metadata["version"])
-        if superseded:
-            doc_record["supersedes_id"] = superseded
-            # Mark old version as not current
-            self.supabase_client.table("documents").update({"is_current": False}).eq("id", superseded).execute()
+        if not force_new_version:
+            superseded = await self._find_superseded_document(metadata["filename"], metadata["version"])
+            if superseded:
+                doc_record["supersedes_id"] = superseded
+                self.supabase_client.table("documents").update({"is_current": False}).eq("id", superseded).execute()
         
-        # Insert document record
         self.supabase_client.table("documents").insert(doc_record).execute()
         
-        # Process document content
-        # Use Unstructured.io for parsing
-        elements = partition(filename=file_path)
-        content_items = []
-        for el in elements:
-            content_items.append({
-                "text": el.text,
-                "type": el.category,
-                "page_number": getattr(el.metadata, "page_number", None),
-                "is_heading": el.category == "Title" or el.category == "Header",
-                "heading_level": 1 if el.category == "Title" else (2 if el.category == "Header" else 0),
-                "block_type": el.category
-            })
+        # Process document content using Unstructured
+        logging.info(f"Partitioning document: {filename} with 'hi_res' strategy.")
+        # Use "hi_res" strategy for better accuracy on complex PDFs
+        elements = partition(filename=file_path, strategy="hi_res", pdf_infer_table_structure=True)
         
-        # Enrich with structure info
-        enriched_items = self.structure_detector.process_document_structure(content_items)
+        # Apply our new, robust chunking strategy
+        logging.info(f"Applying strategic chunking to {len(elements)} elements.")
+        chunks = self._chunk_elements_by_strategy(elements)
         
-        return document_id, enriched_items
+        return document_id, chunks
 
-    def _hybrid_chunking(self, content_items):
-        """Hybrid chunking pipeline using Unstructured.io and text splitters"""
-        # Step 1: Group by section/paragraph
-        docs = []
-        for item in content_items:
-            docs.append({
-                "text": item["text"],
-                "type": item["type"],
-                "page": item["page_number"],
-                "section": item.get("section"),
-                "subsection": item.get("subsection")
-            })
-        
-        # Step 2: Recursive splitter (respects hierarchy)
-        recursive_splitter = RecursiveCharacterTextSplitter(
-            chunk_size=1500,
-            chunk_overlap=200,
-            separators=["\n\n", "\n", ".", " "]
-        )
-        
-        # Step 3: Token-aware splitting (final control)
-        token_splitter = TokenTextSplitter(chunk_size=1024, chunk_overlap=200)
+
+
+
+
+    def _chunk_elements_by_strategy(self, elements: List[Any]) -> List[Dict[str, Any]]:
+        """
+        A robust, industry-standard chunking strategy for financial documents.
+        - It uses Title and Header elements to establish a document hierarchy.
+        - Textual content is grouped under the correct hierarchy and then split.
+        - Tables are preserved as whole units.
+        - Metadata (section, subsection) is clean and contextually accurate.
+        """
         chunks = []
-        for doc in docs:
-            rec_parts = recursive_splitter.split_text(doc["text"])
-            for part in rec_parts:
-                tok_parts = token_splitter.split_text(part)
-                for i, chunk_text in enumerate(tok_parts):
+        text_splitter = TokenTextSplitter(chunk_size=512, chunk_overlap=100)
+        
+        text_batch = ""
+        current_section = "Introduction"
+        current_subsection = None
+        current_page = None
+
+        def flush_text_batch():
+            nonlocal text_batch, chunks
+            if text_batch.strip():
+                sub_chunks = text_splitter.split_text(text_batch)
+                for sub_chunk in sub_chunks:
                     chunks.append({
-                        "content": chunk_text,
-                        "page_number": doc["page"],
-                        "section": doc["section"],
-                        "subsection": doc["subsection"],
-                        "chunk_index": i
+                        "content": sub_chunk,
+                        "page_number": current_page,
+                        "section": current_section,
+                        "subsection": current_subsection
                     })
+                text_batch = ""
+
+        for el in elements:
+            page_number = getattr(el.metadata, "page_number", None)
+            if page_number:
+                current_page = page_number
+
+            category = el.category.lower()
+
+            if category == "title":
+                flush_text_batch()
+                current_section = el.text.strip()
+                current_subsection = None # Reset subsection on new main title
+            
+            elif category == "header":
+                flush_text_batch()
+                current_subsection = el.text.strip()
+
+            elif category == "table":
+                flush_text_batch()
+                chunks.append({
+                    "content": el.text,
+                    "page_number": current_page,
+                    "section": current_section,
+                    "subsection": "Table" # Assign a clear subsection for tables
+                })
+
+            elif category in ["narrativetext", "listitem", "text"]:
+                text_batch += el.text + "\n\n"
+            
+            # Ignore footers, headers, and tiny elements that are likely noise
+            elif category in ["page_footer", "page_header"] or len(el.text.strip()) < 25:
+                continue
+            
+            else: # Catch-all for other useful text-based categories
+                text_batch += el.text + "\n\n"
+
+        # Ensure the very last batch of text is processed
+        flush_text_batch()
+
+        # Add a final chunk_index to all processed chunks
+        for i, chunk in enumerate(chunks):
+            chunk["chunk_index"] = i
+        
         return chunks
+
 
     async def _embed_and_store_chunks(self, document_id, chunks):
         """Generate embeddings for chunks and store in database"""
@@ -193,136 +218,3 @@ class DocumentProcessor:
             return result.data[0]["id"]
         return None
 
-
-class AdaptiveStructureDetector:
-    """Flexible document structure detection for multiple document types"""
-    
-    def __init__(self):
-        # Multiple patterns for different heading styles
-        self.heading_patterns = [
-            # Numbered headings (1. Introduction, 1.2 Methods)
-            re.compile(r'^(\d+(\.\d+)*)[\s\.:\-]+(.+)$'),
-            
-            # Section headings (SECTION I, Article 2)
-            re.compile(r'^(?:Section|Article|SECTION|ARTICLE)\s+([IVXLCDM\d]+)[\s\.:\-]+(.+)$'),
-            
-            # Lettered headings (A. Purpose, a. Scope, A.a Details, a.1 Info, B.4 Data)
-            re.compile(r'^([A-Za-z])[\.\s]+(.+)$'),
-            re.compile(r'^([A-Za-z])[\.\s]*([A-Za-z0-9]+)[\.\s]+(.+)$'),
-            
-            # Common headings (Abstract, Introduction, Conclusion)
-            re.compile(r'^(Abstract|Introduction|Conclusion|Background|Methods|Results|Discussion)[\s:\.\-]*$', re.IGNORECASE)
-        ]
-    
-
-    def detect_heading(self, text, block=None):
-        """Detect if text is a heading and determine level using font information and text patterns"""
-        # Check if empty
-        if not text or len(text.strip()) == 0:
-            return False, 0, ""
-        
-        text = text.strip()
-        
-        # FONT-BASED DETECTION - Primary method when block info is available
-        if block and "lines" in block and len(block["lines"]) > 0:
-            # Extract font information from the first span (usually consistent in a block)
-            spans = block["lines"][0]["spans"] if len(block["lines"][0]["spans"]) > 0 else None
-            
-            if spans:
-                span = spans[0]
-                font_size = span.get("size", 0)
-                font_flags = span.get("flags", 0)
-                is_bold = (font_flags & 2) != 0  # Check if bold bit is set (2 is bold flag)
-                
-                # Initialize document stats for adaptive thresholds on first call
-                if not hasattr(self, "doc_stats"):
-                    self.doc_stats = {
-                        "sizes": [font_size],
-                        "mean_size": font_size,
-                        "max_size": font_size,
-                        "count": 1
-                    }
-                else:
-                    # Update document font statistics
-                    self.doc_stats["sizes"].append(font_size)
-                    self.doc_stats["count"] += 1
-                    self.doc_stats["mean_size"] = sum(self.doc_stats["sizes"]) / len(self.doc_stats["sizes"])
-                    self.doc_stats["max_size"] = max(self.doc_stats["max_size"], font_size)
-                
-                # Calculate adaptive thresholds based on document statistics
-                if self.doc_stats["count"] > 5:  # Wait until we have enough samples
-                    heading1_threshold = self.doc_stats["mean_size"] * 1.3
-                    heading2_threshold = self.doc_stats["mean_size"] * 1.1
-                    
-                    # Determine if heading based on font properties
-                    if font_size > heading1_threshold or (font_size > self.doc_stats["mean_size"] and is_bold):
-                        return True, 1, text  # Main heading
-                    elif font_size > heading2_threshold or is_bold:
-                        return True, 2, text  # Subheading
-        
-        # PATTERN-BASED DETECTION - Fallback method
-        # Check all caps (likely a heading)
-        if text.isupper() and len(text) < 100:
-            return True, 1, text
-        
-        # Check patterns
-        for pattern in self.heading_patterns:
-            match = pattern.match(text)
-            if match:
-                groups = match.groups()
-                # Determine heading level based on pattern and content
-                if "." in text and text[0].isdigit():
-                    # Numbered heading, level based on number of dots
-                    dots = text.split()[0].count(".")
-                    return True, dots + 1, text
-                elif text.startswith(("Section", "SECTION", "Article")):
-                    return True, 1, text
-                elif text[0].isalpha() and text[1:2] == "." and text[0].isupper():
-                    return True, 2, text
-                else:
-                    return True, 1, text
-        
-        # Additional heuristics - short phrases ending with colon are often headings
-        if len(text) < 80 and text.endswith(":") and text.count(" ") < 8:
-            return True, 2, text
-        
-        # Not a heading
-        return False, 0, text
-  
-
-
-
-    def _clean_heading_text(self, text):
-        """Extract only the heading part from text"""
-        # Try to match common heading patterns
-        heading_match = re.match(r'^(\d+(\.\d+)*\s+[A-Za-z][^\n\.]{0,50})', text)
-        if heading_match:
-            return heading_match.group(1).strip()
-            
-        # Otherwise take just the first line/sentence
-        return text.split('\n')[0].strip()[:50]
-    
-
-    def process_document_structure(self, content_items):
-        """Process document to extract structure"""
-        # Tracking section and subsection
-        current_section = None
-        current_subsection = None
-        
-        # Process items 
-        enriched_items = []
-        for item in content_items:
-            # If heading, update section tracking
-            if item.get("is_heading"):
-                if item.get("heading_level") == 1:
-                    current_section = item["text"]
-                    current_subsection = None
-                elif item.get("heading_level") == 2:
-                    current_subsection = item["text"]
-            
-            # Enrich with current section context
-            item["section"] = current_section
-            item["subsection"] = current_subsection
-            enriched_items.append(item)
-        
-        return enriched_items
