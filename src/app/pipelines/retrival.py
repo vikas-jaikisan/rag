@@ -1,10 +1,5 @@
 import re
 import os
-import tempfile
-from typing import List, Dict, Any, Optional
-import uuid
-from fastapi import UploadFile
-from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from src.app.utility.logger import logging
 from src.app.utility.exceptions import CustomException
@@ -16,7 +11,7 @@ class RetrievalSystem:
     def __init__(self):
         self.embeddings = HuggingFaceEmbeddings(
             model_name="BAAI/bge-small-en-v1.5",
-            encode_kwargs={"normalize_embeddings": True}
+            encode_kwargs={"normalize_embeddings": True} # Normalize for cosine similarity
         )
         self.supabase_client = supabase.create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
     
@@ -25,23 +20,23 @@ class RetrievalSystem:
         try:
             logging.info(f"Processing search: '{query}'")
             
-            # 1. Get exact search results
+            # Get exact search results
             exact_matches = self._exact_search(query, limit)
             logging.info(f"Found {len(exact_matches)} exact matches")
             
-            # 2. Get semantic search results
+            # Get semantic search results
             semantic_matches = self._semantic_search(query, min_similarity, limit)
             logging.info(f"Found {len(semantic_matches)} semantic matches")
             
-            # 3. Combine and rank results
+            # Combine and rank results
             results = self._combine_search_results(exact_matches, semantic_matches)
             logging.info(f"Combined into {len(results)} results")
             
-            # 4. Filter by version precedence
+            # Filter by version precedence
             results = self._filter_by_version_precedence(results)
             logging.info(f"Final results after version filtering: {len(results)}")
             
-            # 5. Format for presentation
+            # Format for presentation
             formatted_results = self._format_results(results)
             
             if not synthesize or not formatted_results:
@@ -67,6 +62,8 @@ class RetrievalSystem:
                     citation = m['metadata']['citation']
                     context_parts.append(f"[{i+1}] {m['text']} (Source: {citation})")
                 context = "\n\n".join(context_parts)
+                logging.info(f"Context parts: {context}")
+                
                 chain_input = {
                     "input": query,
                     "context": context

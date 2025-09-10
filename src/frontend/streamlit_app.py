@@ -69,7 +69,7 @@ if search_btn and query:
             else:
                 llm_answer = data.get("answer", None)
             # Always show LLM answer section at the top
-            st.markdown("## LLM Synthesized Answer")
+            st.markdown("## Synthesized Answer")
             if synthesize and llm_answer:
                 st.markdown(f"<div><b>{llm_answer}</b></div>", unsafe_allow_html=True)
             else:

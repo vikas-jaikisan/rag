@@ -95,20 +95,17 @@ class DocumentProcessor:
         logging.info(f"Partitioning document: {filename} with 'hi_res' strategy.")
         # Use "hi_res" strategy for better accuracy on complex PDFs
         elements = partition(filename=file_path, strategy="hi_res", pdf_infer_table_structure=True)
-        
+        logging.info(f"Elements extracted: {elements}")
         # Apply our new, robust chunking strategy
         logging.info(f"Applying strategic chunking to {len(elements)} elements.")
         chunks = self._chunk_elements_by_strategy(elements)
+        logging.info(f"Chuncks: {chunks}")
         
         return document_id, chunks
 
 
-
-
-
     def _chunk_elements_by_strategy(self, elements: List[Any]) -> List[Dict[str, Any]]:
         """
-        A robust, industry-standard chunking strategy for financial documents.
         - It uses Title and Header elements to establish a document hierarchy.
         - Textual content is grouped under the correct hierarchy and then split.
         - Tables are preserved as whole units.
