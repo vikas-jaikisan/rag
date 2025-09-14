@@ -14,7 +14,7 @@ from unstructured.partition.auto import partition
 
 class DocumentProcessor:
     def __init__(self):
-        # Initialize embedding model
+    
         self.embeddings = HuggingFaceEmbeddings(
             model_name="BAAI/bge-small-en-v1.5",  # Better for enterprise documents
             encode_kwargs={"normalize_embeddings": True}
@@ -93,10 +93,7 @@ class DocumentProcessor:
         
         # Process document content using Unstructured
         logging.info(f"Partitioning document: {filename} with 'hi_res' strategy.")
-        # Use "hi_res" strategy for better accuracy on complex PDFs
         elements = partition(filename=file_path, strategy="hi_res", pdf_infer_table_structure=True)
-        logging.info(f"Elements extracted: {elements}")
-        # Apply our new, robust chunking strategy
         logging.info(f"Applying strategic chunking to {len(elements)} elements.")
         chunks = self._chunk_elements_by_strategy(elements)
         logging.info(f"Chuncks: {chunks}")

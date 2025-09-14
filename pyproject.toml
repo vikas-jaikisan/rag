@@ -23,7 +23,8 @@
     "langchain_huggingface",
     "pip install sentence-transformers",
     "langchain_google_genai",
-    "supabase"
+    "supabase",
+    "langchain-openai"
  ]
  [tool.setuptools]
  package-dir = {"" = "src"}

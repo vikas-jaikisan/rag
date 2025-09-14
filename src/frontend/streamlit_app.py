@@ -9,7 +9,7 @@ load_dotenv()
 API_URL = os.getenv("API_URL", "http://localhost:8000")
 
 st.set_page_config(page_title="Enterprise RAG System", layout="wide")
-st.title("ERAG System: Credit Assessment Handbooks & Rules")
+st.title("RAG System")
 
 # Minimal UI: Single page for upload and query
 st.header("Document Upload & Query")
