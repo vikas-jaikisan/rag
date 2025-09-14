@@ -4,7 +4,7 @@ import tempfile
 from typing import List, Dict, Any, Optional
 import uuid
 from fastapi import UploadFile
-from langchain_text_splitters import RecursiveCharacterTextSplitter, TokenTextSplitter
+from langchain_text_splitters import TokenTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from src.app.utility.logger import logging
 import supabase

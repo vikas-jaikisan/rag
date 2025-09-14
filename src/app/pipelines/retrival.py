@@ -4,8 +4,9 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from src.app.utility.logger import logging
 from src.app.utility.exceptions import CustomException
 import supabase
-from src.app.utility.llm import llm
-from langchain.prompts import PromptTemplate
+from baml_client import b
+from baml_client.types import SynthesizedAnswer
+
 
 class RetrievalSystem:
     def __init__(self):
@@ -14,8 +15,9 @@ class RetrievalSystem:
             encode_kwargs={"normalize_embeddings": True} # Normalize for cosine similarity
         )
         self.supabase_client = supabase.create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
+
     
-    def search(self, query: str, limit: int = 5, min_similarity: float = 0.25, synthesize: bool = True):
+    async def search(self, query: str, limit: int = 5, min_similarity: float = 0.25, synthesize: bool = True):
         """Unified search using hybrid approach with optional LLM synthesis"""
         try:
             logging.info(f"Processing search: '{query}'")
@@ -42,45 +44,37 @@ class RetrievalSystem:
             if not synthesize or not formatted_results:
                 return {"matches": formatted_results}
             
-            # LLM synthesis
+            # LLM synthesis with BAML
             try:
-                prompt_template = """
-                You are a company assistant specializing in interpreting company handbooks, policies, and official documents.
-                Your task is to answer the question using ONLY the provided context below. 
-                Structure your answer clearly with headings, bullet points, or numbered lists where appropriate.
-                Ensure your response is thorough and elaborates on relevant details from the context.
-                For every statement or rule referenced, include precise citations in parentheses, specifying the document name and page number (e.g., [Handbook.pdf, p.12]).
-                At the end of your answer, provide a summary list of all documents and page numbers cited.
-                Context:
-                {context}
-                Question: {input}
-                Answer (with structured explanation and citations):
-                """
-                prompt = PromptTemplate(template=prompt_template, input_variables=["context", "input"])
                 context_parts = []
-                for i, m in enumerate(formatted_results):
+                for m in formatted_results:
+                    # Create a detailed context string for the LLM
                     citation = m['metadata']['citation']
-                    context_parts.append(f"[{i+1}] {m['text']} (Source: {citation})")
-                context = "\n\n".join(context_parts)
-                logging.info(f"Context parts: {context}")
+                    context_parts.append(f"Source: {citation}\nContent: {m['text']}")
+                context = "\n\n---\n\n".join(context_parts)
                 
-                chain_input = {
-                    "input": query,
-                    "context": context
-                }
-                answer = llm.invoke(prompt.format(**chain_input))
-                logging.info("LLM answer generated successfully.")
+                logging.info("Invoking BAML function 'Synthesize'")
+                
+                # Call the BAML function - it's async now
+                answer: SynthesizedAnswer = await b.Synthesize(
+                    query=query,
+                    context=context
+                )
+                
+                logging.info("BAML answer generated successfully.")
                 return {
                     "matches": formatted_results,
-                    "answer": answer.content if hasattr(answer, 'content') else str(answer)
+                    "answer": answer.answer_text,    
+                    "citations": [c.model_dump() for c in answer.citations]
                 }
             except Exception as e:
-                logging.error(f"Error during LLM answer generation: {str(e)}")
+                logging.error(f"Error during BAML answer generation: {str(e)}")
                 fallback = f"Error generating answer: {str(e)}. Here are the most relevant sections:"
                 return {"matches": formatted_results, "answer": fallback}
         except Exception as e:
             logging.error(f"Search error: {str(e)}")
             return {"matches": []}
+        
     
 
     def _exact_search(self, query: str, limit: int):

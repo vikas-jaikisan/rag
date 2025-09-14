@@ -50,7 +50,7 @@ async def upload_document(
 @app.post("/search")
 async def search_documents(request: QueryRequest):
     """Search documents with hybrid approach"""
-    results = retrieval_system.search(
+    results =await retrieval_system.search(
         query=request.query,
         limit=request.limit,
         min_similarity=request.min_similarity,

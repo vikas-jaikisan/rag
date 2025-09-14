@@ -21,10 +21,11 @@
     "docx2txt",
     "pypdf",
     "langchain_huggingface",
-    "pip install sentence-transformers",
+    "sentence-transformers",
     "langchain_google_genai",
     "supabase",
-    "langchain-openai"
+    "langchain-openai",
+    "baml-py"
  ]
  [tool.setuptools]
  package-dir = {"" = "src"}
