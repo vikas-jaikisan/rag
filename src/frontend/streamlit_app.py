@@ -60,22 +60,33 @@ if search_btn and query:
         try:
             r = requests.post(f"{API_URL}/search", json=payload, timeout=120)
             data = r.json()
-            # Handle nested response for matches and answer
-            matches = data.get("matches", [])
-            llm_answer = None
-            if isinstance(matches, dict):
-                llm_answer = matches.get("answer", None)
-                matches = matches.get("matches", [])
-            else:
-                llm_answer = data.get("answer", None)
-            # Always show LLM answer section at the top
+            
+            # Handle the nested response structure from the API
+            response_data = data.get("matches", {})
+            llm_answer = response_data.get("answer")
+            citations = response_data.get("citations", [])
+            matches = response_data.get("matches", [])
+
+            # --- Display Synthesized Answer and Sources ---
             st.markdown("## Synthesized Answer")
             if synthesize and llm_answer:
-                st.markdown(f"<div><b>{llm_answer}</b></div>", unsafe_allow_html=True)
+                # Display the markdown answer from the LLM
+                st.markdown(llm_answer, unsafe_allow_html=True)
+                
+                # Display the numbered list of sources
+                if citations:
+                    st.markdown("### Sources")
+                    # Sort citations by number for a clean, ordered list
+                    sorted_citations = sorted(citations, key=lambda x: x.get('citation_number', 0))
+                    for c in sorted_citations:
+                        st.markdown(f"**[{c.get('citation_number')}]**: {c.get('source_filename')}, Page {c.get('page_number')}")
             else:
-                st.info("No LLM answer generated for this query.")
+                st.info("No LLM answer was generated for this query.")
+
             st.markdown("---")
-            st.markdown("## Matches & Metadata")
+
+            # --- Display Raw Matched Chunks ---
+            st.markdown("## Retrieved Documents")
             if matches:
                 ref_rows = []
                 for m in matches:

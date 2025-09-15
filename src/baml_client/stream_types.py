@@ -27,6 +27,7 @@ class StreamState(BaseModel, typing.Generic[StreamStateValueT]):
 # #########################################################################
 
 class Citation(BaseModel):
+    citation_number: typing.Optional[int] = None
     source_filename: typing.Optional[str] = None
     page_number: typing.Optional[int] = None
 

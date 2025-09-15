@@ -57,7 +57,7 @@ class CitationAst:
     def __init__(self, tb: type_builder.TypeBuilder):
         _tb = tb._tb # type: ignore (we know how to use this private attribute)
         self._bldr = _tb.class_("Citation")
-        self._properties: typing.Set[str] = set([  "source_filename",  "page_number",  ])
+        self._properties: typing.Set[str] = set([  "citation_number",  "source_filename",  "page_number",  ])
         self._props = CitationProperties(self._bldr, self._properties)
 
     def type(self) -> baml_py.FieldType:
@@ -84,6 +84,10 @@ class CitationProperties:
         self.__properties = properties # type: ignore (we know how to use this private attribute) # noqa: F821
 
     
+    
+    @property
+    def citation_number(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("citation_number"))
     
     @property
     def source_filename(self) -> type_builder.ClassPropertyViewer:

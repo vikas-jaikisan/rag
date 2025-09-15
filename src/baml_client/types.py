@@ -45,6 +45,7 @@ def all_succeeded(checks: typing.Dict[CheckName, Check]) -> bool:
 # #########################################################################
 
 class Citation(BaseModel):
+    citation_number: int
     source_filename: str
     page_number: int
 
